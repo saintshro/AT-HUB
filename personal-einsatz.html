@@ -43,7 +43,7 @@
     <section class="panel">
       <h2>So arbeitest du mit den Unterlagen</h2>
       <ol>
-        <li>Boxenstamm und historische Besetzung prüfen. Personalnummern verknüpfen die Personen; Namen werden nicht als Schlüssel verwendet.</li>
+        <li>Die vier gelieferten Listen stehen nach dem Laden direkt unter der Auswahl als aufklappbare Quellansichten bereit. Boxenstamm und historische Besetzung prüfen. Personalnummern verknüpfen die Personen; Namen werden nicht als Schlüssel verwendet.</li>
         <li>Fahrzeuge und Anhänger mit eigenen IDs, Kennzeichen und nachgewiesenen Massen erfassen. Zuordnungen mit Gültigkeitszeitraum und Prüfnachweis bestätigen.</li>
         <li>Gespräche mit den Leitfäden vorbereiten. Selbst- und Fremdeinschätzung verwenden dieselben Kriterien und Beobachtungsbelege.</li>
         <li>Ausbildungsfortschritt anhand des Azubi-Katalogs dokumentieren. Lernstufen ersetzen keine Befähigung oder betriebliche Freigabe.</li>
@@ -52,7 +52,8 @@
       <a href="projekte-wissen.html">Meisterbuch und Quellen öffnen →</a>
     </section>
     <div id="personal-private" hidden>
-      <section class="panel"><h2>Verknüpfungsprüfung</h2><p id="personal-summary"></p><label for="personal-person">Mitarbeiter auswählen</label><select id="personal-person"></select><details><summary>Prüfhinweise anzeigen</summary><ul id="personal-issues"></ul></details></section>
+      <section class="panel"><h2>Verknüpfungsprüfung</h2><p id="personal-summary"></p><label for="personal-person">Mitarbeiter auswählen</label><select id="personal-person"></select><label for="personal-group">Gruppe</label><select id="personal-group"><option value="">Alle Gruppen</option><option value="506">506</option><option value="604">604</option></select><label><input id="personal-history" type="checkbox"> Überholte Zuordnungen / Historie anzeigen</label><details><summary>Prüfhinweise anzeigen</summary><ul id="personal-issues"></ul></details></section>
+      <div id="personal-sources"></div>
       <div id="personal-tables"></div>
     </div>
     <footer>AT HUB · Personal und Einsatz · Personenbezogene Daten bleiben in geschützten Quellen.</footer>

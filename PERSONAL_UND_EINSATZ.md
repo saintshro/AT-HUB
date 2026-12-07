@@ -30,3 +30,9 @@ Der Transporter ist nur als unbestätigter Datensatz vorhanden. Exakte Masse, Ke
 `python tests/personal-browser.py` (Playwright und Chromium erforderlich; ausschließlich synthetische Personen und simulierte OAuth-Antworten).
 
 Die echten Quellen wurden über den Drive-Connector gelesen und die native Arbeitsmappe zurückgelesen. Browserprüfungen verwenden synthetische Daten. Der reale OAuth-Test im HUB benötigt die persönliche Anmeldung des berechtigten Kontos. Browser-Client-ID und erlaubte JavaScript-Origin bleiben unverändert; ggf. spreadsheets.readonly im Google-Cloud-Projekt freigeben.
+
+## Vollständiger Quellbestand
+
+Die vier bereitgestellten Personal-/Stammlisten sind als Import_506_Personal, Import_604_Personal, Import_506_Stamm und Import_604_Stamm in der privaten Mappe abgelegt. Zellwerte wurden zurückgelesen; die Darstellung ist vereinheitlicht und ersetzt nicht die Originaldateien. Der strukturierte Bestand enthält 39 Boxen, 34 belegte Fahrzeugkennzeichen und 17 Anhängerkennzeichen. Der frühere ungeklärte Transporter-Datensatz bleibt zusätzlich erhalten. Es wurden keine bestätigten Massen oder Fahrzeugbauarten aus Kennzeichen abgeleitet.
+
+66 Quellpositionen sind als Vorschläge bzw. überholte Quellenhistorie dokumentiert. Bestätigte Nutzerkorrekturen haben Vorrang. Alte HIST-Vorschläge bleiben mit Status BEENDET erhalten. Die Standardansicht blendet überholte Zuordnungen aus; sie können über den Historie-Schalter angezeigt werden. Alle vier Quellansichten sind direkt unter der Person-/Gruppenauswahl aufklappbar.

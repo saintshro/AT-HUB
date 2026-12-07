@@ -3,7 +3,8 @@
   const MASTER = '1WYgh2XPyrQJ1USoEV56LZhsAKcF9AzQmntwdfik943Y';
   const WORK = '1CF5GXHi3hWqbLua4jQd2osGlKMkMnoEQlzBWEAxa_78';
   const scope = 'https://www.googleapis.com/auth/spreadsheets.readonly';
-  const tabs = ['Boxen','Fahrzeuge','Anhaenger','Zuordnungen','Gespraeche','Einschaetzung','Kriterien','Leitfaden','Azubi_Katalog','Ausbildung','Quellen'];
+  const tabs = ['Boxen','Fahrzeuge','Anhaenger','Zuordnungen','Gespraeche','Einschaetzung','Kriterien','Leitfaden','Azubi_Katalog','Ausbildung','Quellen','Import_506_Personal','Import_604_Personal','Import_506_Stamm','Import_604_Stamm'];
+  const sourceNames = {Import_506_Personal:'506 - Personal.xlsx',Import_604_Personal:'604 - Personal.xlsx',Import_506_Stamm:'Stamm Gruppe 506.xls',Import_604_Stamm:'Stamm Gruppe 604.xls'};
   const $ = id => document.getElementById(id);
   const core = window.ATHubPersonalCore;
   let token = '', generation = 0, timer, state, data;
@@ -11,7 +12,9 @@
     generation++; token = ''; clearTimeout(timer); state = data = null;
     $('personal-private').hidden = true;
     $('personal-person').replaceChildren();
+    $('personal-group').value=''; $('personal-history').checked=false;
     $('personal-tables').replaceChildren();
+    $('personal-sources').replaceChildren();
     $('personal-issues').replaceChildren();
     $('personal-summary').textContent = '';
     $('personal-disconnect').disabled = true;
@@ -39,11 +42,20 @@
   function render() {
     if (!state) return;
     const person = $('personal-person').value;
+    const group = $('personal-group').value;
+    const showHistory = $('personal-history').checked;
+    const inGroup = row => !group || state.boxes.get(row.Box_ID)?.Gruppe === group;
     const target = $('personal-tables'); target.replaceChildren();
+    const sourceTarget=$('personal-sources');sourceTarget.replaceChildren();
     const filter = rows => (rows || []).filter(r => !person || core.id(r.Personalnummer) === person);
-    const joined = state.assignments.filter(r => !person || r.employeeId === person).map(r => ({...r, Person: r.employee ? [r.employee.Vorname,r.employee.Nachname].join(' ') : 'Nicht eindeutig zugeordnet', Anzeige: r.reason || (r.current ? 'Aktuell bestätigt (keine Einsatzfreigabe)' : r.Status === 'VORSCHLAG' ? 'Historischer Vorschlag – bitte prüfen' : 'Nicht aktuell / nicht bestätigt')}));
-    table('Mitarbeiter und Boxenzuordnung', joined, [['employeeId','Personalnummer'],['Person'],['Box_ID','Box'],['Rolle'],['Fahrzeug_ID','Fahrzeug'],['Anhaenger_ID','Anhänger'],['Gueltig_ab','Von'],['Gueltig_bis','Bis'],['Anzeige','Prüfstatus']], target);
-    table('Boxenstamm',data.Boxen,[['Box_ID','Box'],['Gruppe'],['Stammgebiet'],['Status'],['Geprueft_am','Geprüft am']],target);
+    const joined = state.assignments.filter(r => (!person || r.employeeId === person) && inGroup(r) && (showHistory || r.Status !== 'BEENDET')).map(r => ({...r, Person: r.employee ? [r.employee.Vorname,r.employee.Nachname].join(' ') : 'Nicht eindeutig zugeordnet', Anzeige: r.reason || (r.current ? 'Aktuell bestätigt (keine Einsatzfreigabe)' : r.Status === 'VORSCHLAG' ? 'Quellenzuordnung – noch zu prüfen' : 'Nicht aktuell / nicht bestätigt')}));
+    table('Mitarbeiter und Boxenzuordnung', joined, [['employeeId','Personalnummer'],['Person'],['Box_ID','Box'],['Rolle'],['Fahrzeug_ID','Fahrzeug'],['Anhaenger_ID','Anhänger'],['Gueltig_ab','Von'],['Gueltig_bis','Bis'],['Anzeige','Prüfstatus'],['Nachweis','Quelle / Hinweis']], target);
+    const boxView=(data.Boxen||[]).filter(b=>!group||b.Gruppe===group).map(b=>{
+      const linked=joined.filter(a=>a.Box_ID===b.Box_ID && a.Status!=='BEENDET');
+      const label=a=>a.Person+' ('+a.employeeId+')';
+      return {...b,Monteur_1:linked.filter(a=>a.Rolle==='Erstmonteur').map(label).join(', '),Monteur_2:linked.filter(a=>a.Rolle==='Zweitmonteur').map(label).join(', '),Fahrzeuge:[...new Set(linked.map(a=>state.vehicles.get(a.Fahrzeug_ID)?.Kennzeichen||'').filter(Boolean))].join(', '),Anhaenger:[...new Set(linked.map(a=>state.trailers.get(a.Anhaenger_ID)?.Kennzeichen||'').filter(Boolean))].join(', ')};
+    }).sort((a,b)=>a.Box_ID.localeCompare(b.Box_ID,'de',{numeric:true}));
+    table('Boxenübersicht mit Besetzung',boxView,[['Box_ID','Box'],['Gruppe'],['Monteur_1','Monteur 1 / Erstmonteur'],['Monteur_2','Monteur 2 / Zweitmonteur'],['Fahrzeuge','Fahrzeug laut Zuordnung'],['Anhaenger','Anhänger laut Zuordnung'],['Status'],['Quelle','Quelle / Bemerkung']],target);
     table('Fahrzeuge',data.Fahrzeuge,[['Fahrzeug_ID','ID'],['Kennzeichen'],['Typ'],['zGM_kg','zGM kg'],['Status']],target);
     table('Anhänger',data.Anhaenger,[['Anhaenger_ID','ID'],['Kennzeichen'],['Bauart'],['zGM_kg','zGM kg'],['Status']],target);
     table('Gespräche und nächste Schritte',filter(data.Gespraeche),[['Personalnummer'],['Art'],['Termin'],['Entwicklungsziel','Ziel'],['Massnahme','Maßnahme'],['Unterstuetzung','Unterstützung'],['Nachtermin'],['Status']],target);
@@ -52,6 +64,13 @@
     table('Gemeinsame Entwicklungskriterien',data.Kriterien,[['Kriterium_ID','ID'],['Kriterium'],['Beobachtungsanker','Beobachtungsanker'],['Skala']],target);
     table('Gesprächsleitfäden einschließlich Bewerbungsgespräch',data.Leitfaden,[['Art'],['Phase'],['Frage_oder_Arbeitsschritt','Frage / Schritt'],['Dokumentation']],target);
     table('Azubi-Lernkatalog: Voraussetzungen und Grenzen',data.Azubi_Katalog,[['Taetigkeit_ID','ID'],['Bereich'],['Taetigkeit','Tätigkeit'],['Voraussetzung'],['Befugnis_Grenze','Befugnis / Grenze'],['Lernnachweis'],['Fachpruefung','Fachprüfung']],target);
+    for(const [tab,title] of Object.entries(sourceNames)) {
+      if(group&&!tab.includes(group))continue;
+      const rows=data[tab]||[];
+      const details=document.createElement('details');details.className='panel';
+      const summary=document.createElement('summary');summary.textContent=title+' · '+rows.length+' Quellzeilen anzeigen';details.append(summary);
+      table('Gelieferte Quellliste (Format vereinheitlicht)',rows,Object.keys(rows[0]||{}).map(k=>[k,k]),details);sourceTarget.append(details);
+    }
     table('Quellen und offene Prüfungen',data.Quellen,[['Quelle_ID','ID'],['Thema'],['Stand'],['Pruefstatus','Prüfstatus'],['Naechste_Pruefung','Nächste Prüfung'],['Grenze']],target);
   }
   async function load(session) {
@@ -83,12 +102,14 @@
     [...state.employees].sort((a,b) => (a[1].Nachname || '').localeCompare(b[1].Nachname || '','de')).forEach(([id,row]) => {
       const option = document.createElement('option'); option.value = id; option.textContent = id + ' · ' + [row.Vorname,row.Nachname].join(' '); $('personal-person').append(option);
     });
-    $('personal-summary').textContent = `${state.employees.size} eindeutige Mitarbeiter · ${state.boxes.size} Boxen · ${state.assignments.filter(r=>r.current).length} aktuell bestätigte Personenzuordnungen · ${state.issues.length} Prüfhinweise`;
+    $('personal-summary').textContent = `${state.employees.size} eindeutige Mitarbeiter · ${state.boxes.size} Boxen · ${(data.Import_506_Personal||[]).length+(data.Import_604_Personal||[]).length} Personen in deinen Quelllisten · ${state.assignments.filter(r=>r.current).length} aktuell bestätigte Personenzuordnungen · ${state.issues.length} Prüfhinweise`;
     state.issues.forEach(message=>{ const li=document.createElement('li'); li.textContent=message; $('personal-issues').append(li); });
     $('personal-private').hidden=false; render();
     $('personal-status').textContent = 'Geschützte Daten geladen. Historische Vorschläge sind keine aktuelle Einsatzplanung. Stand: ' + new Date().toLocaleString('de-DE',{timeZone:'Europe/Berlin'});
   }
   $('personal-person').addEventListener('change',render);
+  $('personal-group').addEventListener('change',render);
+  $('personal-history').addEventListener('change',render);
   $('personal-connect').addEventListener('click',()=>{
     if (!window.google?.accounts?.oauth2) { $('personal-status').textContent='Google-Anmeldung noch nicht geladen. Bitte erneut versuchen.'; return; }
     clear(); const session = generation; $('personal-connect').disabled=true;
