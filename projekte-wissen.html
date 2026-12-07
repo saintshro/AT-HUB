@@ -25,10 +25,20 @@
   <main class="content">
     <div class="topbar"><div><div class="eyebrow">AT HUB · PROJEKTE & WISSEN</div><h1>Wissenszentrale</h1><p class="lead">Meisterbuch, Lerntrainer, Prozesse, Quellen und spätere Projektablagen an einem Ort.</p></div><span class="badge sync">Struktur aktiv</span></div>
     <section class="hero"><div><div class="eyebrow">LERNEN UND DOKUMENTIEREN</div><h2>Der Projektbereich bleibt sichtbar, aber sauber getrennt.</h2><p class="subtle">Meisterbuch-Inhalte, Lernpakete und Prozesswissen werden als eigene Wissenswelt geführt und nicht mit privaten Finanz- oder Personaldaten vermischt.</p></div></section>
+    <section class="panel" aria-labelledby="meisterbuch-heading">
+      <h2 id="meisterbuch-heading">Zentrale Meisterbuch-Cloud</h2>
+      <p>V5 vom 01.12.2026 bleibt die Hauptfassung. V6 vom 03.12.2026 ist ein separater Ergänzungsstand. Neue Hauptfassungen benötigen die ausdrückliche Freigabe von Alexander Thiel.</p>
+      <p>Google fragt nach lesendem Zugriff auf deine Drive-Dateien. Der HUB verwendet hier ausschließlich den Meisterbuchordner. Die Verbindung gilt für diese Sitzung; Buchinhalte und Zugangstokens werden nicht dauerhaft gespeichert.</p>
+      <button class="primary-btn" id="meisterbuch-connect" type="button">Mit Google verbinden und Zugriff prüfen</button>
+      <button class="secondary-btn" id="meisterbuch-disconnect" type="button" disabled>Verbindung trennen</button>
+      <p id="meisterbuch-status" role="status" aria-live="polite">Nicht verbunden.</p>
+      <ul id="meisterbuch-files"></ul>
+      <a href="https://drive.google.com/drive/folders/1ZZ5Y48B_pFdhEqqWnCIKOZtTjr_324_J" target="_blank" rel="noopener noreferrer">Zentralen Ordner in Google Drive öffnen ↗</a>
+    </section>
     <div class="module-grid">
       <a class="module module-ai" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/g/g-p-6ac491056b1c8191afe016817e76313a/project">
         <strong>Meisterbuch-Assistent 2027</strong>
-        <span>Dein privates ChatGPT-Projekt: Erklären, Kurzantwort, IHK-Prüfungsantwort und Lernmodus. Meisterbuchstand 06.10.2026.</span>
+        <span>Dein privates ChatGPT-Projekt: Erklären, Kurzantwort, IHK-Prüfungsantwort und Lernmodus. V5 ist verbindlich; V6-Ergänzungen bleiben separat.</span>
         <em>In ChatGPT öffnen ↗</em>
       </a>
       <div class="module module-safe"><strong>FMKU Lerntrainer</strong><span>Lernpakete, Wiederholung, Prüfungsvorbereitung und mobile Nutzung.</span><em>vorhanden</em></div>
@@ -40,6 +50,9 @@
   </main>
 </div>
 <script src="hub-sync.js"></script>
+<script src="drive-config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="meisterbuch-cloud.js"></script>
 </body>
 </html>
 
