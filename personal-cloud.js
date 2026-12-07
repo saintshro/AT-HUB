@@ -44,18 +44,19 @@
     const person = $('personal-person').value;
     const group = $('personal-group').value;
     const showHistory = $('personal-history').checked;
+    const compareGroupBox=(a,b)=>String(a.Gruppe||'').localeCompare(String(b.Gruppe||''),'de',{numeric:true}) || String(a.Box_ID||'').localeCompare(String(b.Box_ID||''),'de',{numeric:true});
     const inGroup = row => !group || state.boxes.get(row.Box_ID)?.Gruppe === group;
     const target = $('personal-tables'); target.replaceChildren();
     const sourceTarget=$('personal-sources');sourceTarget.replaceChildren();
     const filter = rows => (rows || []).filter(r => !person || core.id(r.Personalnummer) === person);
-    const joined = state.assignments.filter(r => (!person || r.employeeId === person) && inGroup(r) && (showHistory || r.Status !== 'BEENDET')).map(r => ({...r, Person: r.employee ? [r.employee.Vorname,r.employee.Nachname].join(' ') : 'Nicht eindeutig zugeordnet', Anzeige: r.reason || (r.current ? 'Aktuell bestätigt (keine Einsatzfreigabe)' : r.Status === 'VORSCHLAG' ? 'Quellenzuordnung – noch zu prüfen' : 'Nicht aktuell / nicht bestätigt')}));
-    table('Mitarbeiter und Boxenzuordnung', joined, [['employeeId','Personalnummer'],['Person'],['Box_ID','Box'],['Rolle'],['Fahrzeug_ID','Fahrzeug'],['Anhaenger_ID','Anhänger'],['Gueltig_ab','Von'],['Gueltig_bis','Bis'],['Anzeige','Prüfstatus'],['Nachweis','Quelle / Hinweis']], target);
+    const joined = state.assignments.filter(r => (!person || r.employeeId === person) && inGroup(r) && (showHistory || r.Status !== 'BEENDET')).map(r => ({...r, Gruppe:state.boxes.get(r.Box_ID)?.Gruppe||'', Person: r.employee ? [r.employee.Nachname,r.employee.Vorname].filter(Boolean).join(', ') : 'Nicht eindeutig zugeordnet', Anzeige: r.reason || (r.current ? 'Aktuell bestätigt (keine Einsatzfreigabe)' : r.Status === 'VORSCHLAG' ? 'Quellenzuordnung – noch zu prüfen' : 'Nicht aktuell / nicht bestätigt')})).sort((a,b)=>compareGroupBox(a,b)||a.Rolle.localeCompare(b.Rolle,'de')||a.employeeId.localeCompare(b.employeeId));
+    table('Boxenbesatzungen', joined, [['Gruppe'],['Box_ID','Box'],['Person','Name'],['employeeId','Personalnummer'],['Rolle'],['Fahrzeug_ID','Fahrzeug'],['Anhaenger_ID','Anhänger'],['Gueltig_ab','Von'],['Gueltig_bis','Bis'],['Anzeige','Prüfstatus'],['Nachweis','Quelle / Hinweis']], target);
     const boxView=(data.Boxen||[]).filter(b=>!group||b.Gruppe===group).map(b=>{
       const linked=joined.filter(a=>a.Box_ID===b.Box_ID && a.Status!=='BEENDET');
       const label=a=>a.Person+' ('+a.employeeId+')';
       return {...b,Monteur_1:linked.filter(a=>a.Rolle==='Erstmonteur').map(label).join(', '),Monteur_2:linked.filter(a=>a.Rolle==='Zweitmonteur').map(label).join(', '),Fahrzeuge:[...new Set(linked.map(a=>state.vehicles.get(a.Fahrzeug_ID)?.Kennzeichen||'').filter(Boolean))].join(', '),Anhaenger:[...new Set(linked.map(a=>state.trailers.get(a.Anhaenger_ID)?.Kennzeichen||'').filter(Boolean))].join(', ')};
-    }).sort((a,b)=>a.Box_ID.localeCompare(b.Box_ID,'de',{numeric:true}));
-    table('Boxenübersicht mit Besetzung',boxView,[['Box_ID','Box'],['Gruppe'],['Monteur_1','Monteur 1 / Erstmonteur'],['Monteur_2','Monteur 2 / Zweitmonteur'],['Fahrzeuge','Fahrzeug laut Zuordnung'],['Anhaenger','Anhänger laut Zuordnung'],['Status'],['Quelle','Quelle / Bemerkung']],target);
+    }).sort(compareGroupBox);
+    table('Boxenübersicht mit Besetzung',boxView,[['Gruppe'],['Box_ID','Box'],['Monteur_1','Monteur 1 / Erstmonteur'],['Monteur_2','Monteur 2 / Zweitmonteur'],['Fahrzeuge','Fahrzeug laut Zuordnung'],['Anhaenger','Anhänger laut Zuordnung'],['Status'],['Quelle','Quelle / Bemerkung']],target);
     table('Fahrzeuge',data.Fahrzeuge,[['Fahrzeug_ID','ID'],['Kennzeichen'],['Typ'],['zGM_kg','zGM kg'],['Status']],target);
     table('Anhänger',data.Anhaenger,[['Anhaenger_ID','ID'],['Kennzeichen'],['Bauart'],['zGM_kg','zGM kg'],['Status']],target);
     table('Gespräche und nächste Schritte',filter(data.Gespraeche),[['Personalnummer'],['Art'],['Termin'],['Entwicklungsziel','Ziel'],['Massnahme','Maßnahme'],['Unterstuetzung','Unterstützung'],['Nachtermin'],['Status']],target);
