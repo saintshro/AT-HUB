@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d10">
+  <title>AT HUB · Personal und Einsatz</title>
+  <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="personal.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">AT HUB</a>
+    <div class="motto">Übersicht schafft Klarheit.</div>
+    <div class="nav-label">Navigation</div>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="index.html" data-page="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+      <a href="translogistik.html" data-page="translogistik" class="active"><span class="nav-icon">TL</span><span>Translogistik</span></a>
+      <a href="privat.html" data-page="privat"><span class="nav-icon">PR</span><span>Privat</span></a>
+      <a href="projekte-wissen.html" data-page="wissen"><span class="nav-icon">PW</span><span>Projekte & Wissen</span></a>
+      <a href="siggi.html" data-page="siggi"><span class="nav-icon">KI</span><span>Siggi KI</span></a>
+      <a href="backup-sicherheit.html" data-page="backup"><span class="nav-icon">BS</span><span>Backup & Sicherheit</span></a>
+      <a href="einstellungen-hub.html" data-page="settings"><span class="nav-icon">⚙</span><span>Einstellungen</span></a>
+    </nav>
+  </aside>
+
+  <main class="content personal-content">
+    <a class="back" href="mitarbeiter.html">← Mitarbeiter</a>
+    <div class="topbar"><div><div class="eyebrow">AT HUB · GESCHÜTZTE ARBEITSDATEN</div><h1>Personal und Einsatz</h1><p class="lead">Mitarbeiter, Boxen, Fahrzeuge, Gespräche und Ausbildung gemeinsam betrachten.</p></div></div>
+    <section class="panel">
+      <h2>Mit den geschützten Quellen verbinden</h2>
+      <p>Der Mitarbeiter-Master bleibt die führende Personenquelle. Die separate Arbeitsmappe enthält Zuordnungen und persönliche Unterlagen. Sie ist zunächst nur für das berechtigte Konto zugänglich.</p>
+      <p>Google fragt nach lesendem Zugriff auf deine Tabellen. Diese Ansicht speichert keine Personen- oder Gesprächsdaten dauerhaft im Browser. Änderungen pflegst du direkt in der privaten Arbeitsmappe.</p>
+      <button id="personal-connect" class="primary-btn" type="button">Google verbinden und Arbeitsdaten laden</button>
+      <button id="personal-disconnect" class="secondary-btn" type="button" disabled>Verbindung trennen</button>
+      <p id="personal-status" role="status" aria-live="polite">Nicht verbunden.</p>
+      <div class="hero-actions">
+        <a class="secondary-btn" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1CF5GXHi3hWqbLua4jQd2osGlKMkMnoEQlzBWEAxa_78/edit">Arbeitsmappe öffnen und Einträge pflegen ↗</a>
+        <a class="secondary-btn" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1WYgh2XPyrQJ1USoEV56LZhsAKcF9AzQmntwdfik943Y/edit">Mitarbeiter-Master pflegen ↗</a>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>So arbeitest du mit den Unterlagen</h2>
+      <ol>
+        <li>Boxenstamm und historische Besetzung prüfen. Personalnummern verknüpfen die Personen; Namen werden nicht als Schlüssel verwendet.</li>
+        <li>Fahrzeuge und Anhänger mit eigenen IDs, Kennzeichen und nachgewiesenen Massen erfassen. Zuordnungen mit Gültigkeitszeitraum und Prüfnachweis bestätigen.</li>
+        <li>Gespräche mit den Leitfäden vorbereiten. Selbst- und Fremdeinschätzung verwenden dieselben Kriterien und Beobachtungsbelege.</li>
+        <li>Ausbildungsfortschritt anhand des Azubi-Katalogs dokumentieren. Lernstufen ersetzen keine Befähigung oder betriebliche Freigabe.</li>
+      </ol>
+      <p>V5 bleibt die verbindliche Fachgrundlage, V6 eine separate Ergänzung. Quellen und offene Fachprüfungen stehen in der Arbeitsmappe. Rechts- und Sicherheitsfragen sind damit noch nicht abschließend geprüft.</p>
+      <a href="projekte-wissen.html">Meisterbuch und Quellen öffnen →</a>
+    </section>
+    <div id="personal-private" hidden>
+      <section class="panel"><h2>Verknüpfungsprüfung</h2><p id="personal-summary"></p><label for="personal-person">Mitarbeiter auswählen</label><select id="personal-person"></select><details><summary>Prüfhinweise anzeigen</summary><ul id="personal-issues"></ul></details></section>
+      <div id="personal-tables"></div>
+    </div>
+    <footer>AT HUB · Personal und Einsatz · Personenbezogene Daten bleiben in geschützten Quellen.</footer>
+  </main>
+</div>
+<script src="hub-sync.js"></script>
+<script src="drive-config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="personal-core.js"></script>
+<script src="personal-cloud.js"></script>
+</body>
+</html>

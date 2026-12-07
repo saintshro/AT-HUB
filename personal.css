@@ -1,0 +1,13 @@
+.personal-content { min-width: 0; }
+.personal-content .panel { margin-bottom: 20px; }
+.personal-content li { margin-bottom: 8px; }
+.personal-content select { display: block; max-width: 100%; margin: 12px 0; }
+.personal-table-scroll { width: 100%; overflow-x: auto; }
+.personal-table-scroll table { border-collapse: collapse; min-width: 600px; width: 100%; }
+.personal-table-scroll th, .personal-table-scroll td { border-bottom: 1px solid #394250; padding: 12px; text-align: left; vertical-align: top; min-width: 125px; max-width: 340px; overflow-wrap: anywhere; }
+.personal-table-scroll th { color: #b7c8db; }
+.personal-content [hidden] { display: none !important; }
+.shell > .sidebar { min-width: 0; }
+.personal-content .panel, .personal-content .hero-actions { min-width: 0; }
+.personal-content .primary-btn, .personal-content .secondary-btn { white-space: normal; max-width: 100%; text-align: center; }
+@media (max-width: 900px) { .shell { grid-template-columns: minmax(0, 1fr); } }
