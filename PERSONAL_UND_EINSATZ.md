@@ -40,3 +40,7 @@ Die vier bereitgestellten Personal-/Stammlisten sind als Import_506_Personal, Im
 ## Aktualisierung 08.12.2026
 
 Aktuell_506_Stamm, Aktuell_604_Stamm und Import_BKF_20261208 enthalten die neuen Nutzerdateien. Ältere Quellen bleiben unverändert. Änderungen und nicht eindeutig übernehmbare Angaben stehen in eigenen privaten Protokollblättern. Bestehende Beschäftigungsstatus werden nicht aus der bloßen Anwesenheit in einer Statusliste geändert. Abweichende Personalnummern werden nicht anhand eines ähnlichen Namens zusammengeführt; Original-Nachweise und präzisere Dokumentdaten werden nicht durch bekannte gerundete Altstände ersetzt.
+
+## Korrekturen eintragen
+
+Das Blatt Daten_pruefen enthält stabile Prüffall-IDs, Name, Personalnummer, Alt-/Neuwert, Empfehlung, Meine Korrektur, Entscheidung, Kommentar und eine Vorschau. Die Bearbeitung erfolgt direkt in der privaten Google-Tabelle. Der HUB fordert weiterhin nur Leserechte an. Es gibt keine automatische Hintergrundübernahme: Nach dem Eintragen wird im Chat „Korrekturen übernehmen“ beauftragt. Codex muss vor einer Übernahme Fall-ID, Zielperson, Feldtyp und aktuellen Masterwert erneut prüfen; offene/vertagte Fälle bleiben unverändert. Identitätsänderungen dürfen nicht allein durch Namensähnlichkeit erfolgen. Status und Übernahmeprotokoll werden erst nach erfolgreicher Prüfung und Rücklesen gesetzt.
