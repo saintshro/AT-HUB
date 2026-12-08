@@ -51,6 +51,7 @@
       const employeeId = id(row.Personalnummer), employee = employees.get(employeeId);
       const box = boxes.get(row.Box_ID);
       let reason = '';
+      const resourceWarnings=[];
       if (!employee) reason = 'Personalnummer fehlt oder ist im Master nicht eindeutig.';
       else if (!box) reason = 'Box fehlt oder ist nicht eindeutig.';
       else if (row.Fahrzeug_ID && !vehicles.has(row.Fahrzeug_ID)) reason = 'Fahrzeug fehlt oder ist nicht eindeutig.';
@@ -59,8 +60,8 @@
       if (row.Status === 'BESTAETIGT') {
         if (!from || (row.Gueltig_bis && !until) || (until && until < from)) reason ||= 'Gültigkeitszeitraum fehlt oder ist ungültig.';
         if (!row.Rolle) reason ||= 'Rolle fehlt.';
-        if (row.Fahrzeug_ID && vehicles.get(row.Fahrzeug_ID)?.Status !== 'EINSATZBEREIT') reason ||= 'Fahrzeugstatus ist nicht EINSATZBEREIT.';
-        if (row.Anhaenger_ID && trailers.get(row.Anhaenger_ID)?.Status !== 'EINSATZBEREIT') reason ||= 'Anhängerstatus ist nicht EINSATZBEREIT.';
+        if (row.Fahrzeug_ID && vehicles.has(row.Fahrzeug_ID) && vehicles.get(row.Fahrzeug_ID).Status !== 'EINSATZBEREIT') resourceWarnings.push('Fahrzeugstatus noch prüfen');
+        if (row.Anhaenger_ID && trailers.has(row.Anhaenger_ID) && trailers.get(row.Anhaenger_ID).Status !== 'EINSATZBEREIT') resourceWarnings.push('Anhängerstatus noch prüfen');
         if (box && box.Status !== 'BESTAETIGT') reason ||= 'Boxenstamm ist noch nicht bestätigt.';
         if (employee && /^(true|ja|1)$/i.test(employee.HUB_Geloescht || '')) reason ||= 'Mitarbeiter ist als gelöscht markiert.';
         if (!row.Geprueft_von || !row.Nachweis) reason ||= 'Prüfer oder Nachweis fehlt.';
@@ -68,7 +69,7 @@
         if (employment && employment !== 'AKTIV') reason ||= 'Beschäftigungsstatus ist nicht AKTIV.';
       }
       const current = row.Status === 'BESTAETIGT' && from && from <= today && (!until || today <= until) && !reason;
-      assignments.push({ ...row, employeeId, employee, current: Boolean(current), reason });
+      assignments.push({ ...row, employeeId, employee, current: Boolean(current), reason, resourceWarning:resourceWarnings.join('; ') });
       if (reason) issues.push('Zuordnung ' + row.Zuordnung_ID + ': ' + reason);
     }
     // Reject overlapping confirmed assignments, including future intervals.

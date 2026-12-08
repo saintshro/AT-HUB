@@ -3,8 +3,8 @@
   const MASTER = '1WYgh2XPyrQJ1USoEV56LZhsAKcF9AzQmntwdfik943Y';
   const WORK = '1CF5GXHi3hWqbLua4jQd2osGlKMkMnoEQlzBWEAxa_78';
   const scope = 'https://www.googleapis.com/auth/spreadsheets.readonly';
-  const tabs = ['Boxen','Fahrzeuge','Anhaenger','Zuordnungen','Gespraeche','Einschaetzung','Kriterien','Leitfaden','Azubi_Katalog','Ausbildung','Quellen','Import_506_Personal','Import_604_Personal','Import_506_Stamm','Import_604_Stamm'];
-  const sourceNames = {Import_506_Personal:'506 - Personal.xlsx',Import_604_Personal:'604 - Personal.xlsx',Import_506_Stamm:'Stamm Gruppe 506.xls',Import_604_Stamm:'Stamm Gruppe 604.xls'};
+  const tabs = ['Boxen','Fahrzeuge','Anhaenger','Zuordnungen','Gespraeche','Einschaetzung','Kriterien','Leitfaden','Azubi_Katalog','Ausbildung','Quellen','Import_506_Personal','Import_604_Personal','Import_506_Stamm','Import_604_Stamm','Aktuell_506_Stamm','Aktuell_604_Stamm','Import_BKF_20261208'];
+  const sourceNames = {Aktuell_506_Stamm:'Stamm 506 aktuell.xls · Stand 08.12.2026',Aktuell_604_Stamm:'Stamm 604 aktuell.xls · Stand 08.12.2026',Import_BKF_20261208:'Statustabelle Monteure.xlsx · Upload 08.12.2026',Import_506_Personal:'Archiv: 506 - Personal.xlsx',Import_604_Personal:'Archiv: 604 - Personal.xlsx',Import_506_Stamm:'Archiv: Stamm Gruppe 506.xls',Import_604_Stamm:'Archiv: Stamm Gruppe 604.xls'};
   const $ = id => document.getElementById(id);
   const core = window.ATHubPersonalCore;
   let token = '', generation = 0, timer, state, data;
@@ -49,14 +49,14 @@
     const target = $('personal-tables'); target.replaceChildren();
     const sourceTarget=$('personal-sources');sourceTarget.replaceChildren();
     const filter = rows => (rows || []).filter(r => !person || core.id(r.Personalnummer) === person);
-    const joined = state.assignments.filter(r => (!person || r.employeeId === person) && inGroup(r) && (showHistory || r.Status !== 'BEENDET')).map(r => ({...r, Gruppe:state.boxes.get(r.Box_ID)?.Gruppe||'', Person: r.employee ? [r.employee.Nachname,r.employee.Vorname].filter(Boolean).join(', ') : 'Nicht eindeutig zugeordnet', Anzeige: r.reason || (r.current ? 'Aktuell bestätigt (keine Einsatzfreigabe)' : r.Status === 'VORSCHLAG' ? 'Quellenzuordnung – noch zu prüfen' : 'Nicht aktuell / nicht bestätigt')})).sort((a,b)=>compareGroupBox(a,b)||a.Rolle.localeCompare(b.Rolle,'de')||a.employeeId.localeCompare(b.employeeId));
+    const joined = state.assignments.filter(r => (!person || r.employeeId === person) && inGroup(r) && (showHistory || r.Status !== 'BEENDET')).map(r => ({...r, Gruppe:state.boxes.get(r.Box_ID)?.Gruppe||'', Person: r.employee ? [r.employee.Nachname,r.employee.Vorname].filter(Boolean).join(', ') : 'Nicht eindeutig zugeordnet', Anzeige: (r.reason || (r.current ? 'Besetzung aktuell bestätigt (keine Einsatzfreigabe)' : r.Status === 'VORSCHLAG' ? 'Quellenzuordnung – noch zu prüfen' : 'Nicht aktuell / nicht bestätigt'))+(r.resourceWarning?' · '+r.resourceWarning:'')})).sort((a,b)=>compareGroupBox(a,b)||a.Rolle.localeCompare(b.Rolle,'de')||a.employeeId.localeCompare(b.employeeId));
     table('Boxenbesatzungen', joined, [['Gruppe'],['Box_ID','Box'],['Person','Name'],['employeeId','Personalnummer'],['Rolle'],['Fahrzeug_ID','Fahrzeug'],['Anhaenger_ID','Anhänger'],['Gueltig_ab','Von'],['Gueltig_bis','Bis'],['Anzeige','Prüfstatus'],['Nachweis','Quelle / Hinweis']], target);
     const boxView=(data.Boxen||[]).filter(b=>!group||b.Gruppe===group).map(b=>{
       const linked=joined.filter(a=>a.Box_ID===b.Box_ID && a.Status!=='BEENDET');
       const label=a=>a.Person+' ('+a.employeeId+')';
       return {...b,Monteur_1:linked.filter(a=>a.Rolle==='Erstmonteur').map(label).join(', '),Monteur_2:linked.filter(a=>a.Rolle==='Zweitmonteur').map(label).join(', '),Fahrzeuge:[...new Set(linked.map(a=>state.vehicles.get(a.Fahrzeug_ID)?.Kennzeichen||'').filter(Boolean))].join(', '),Anhaenger:[...new Set(linked.map(a=>state.trailers.get(a.Anhaenger_ID)?.Kennzeichen||'').filter(Boolean))].join(', ')};
     }).sort(compareGroupBox);
-    table('Boxenübersicht mit Besetzung',boxView,[['Gruppe'],['Box_ID','Box'],['Monteur_1','Monteur 1 / Erstmonteur'],['Monteur_2','Monteur 2 / Zweitmonteur'],['Fahrzeuge','Fahrzeug laut Zuordnung'],['Anhaenger','Anhänger laut Zuordnung'],['Status'],['Quelle','Quelle / Bemerkung']],target);
+    table('Boxenübersicht mit Besetzung',boxView,[['Gruppe'],['Box_ID','Box'],['Monteur_1','Monteur 1 / Erstmonteur'],['Monteur_2','Monteur 2 / Zweitmonteur'],['Fahrzeuge','Fahrzeug laut Zuordnung'],['Anhaenger','Anhänger laut Zuordnung'],['Hauptauslieferbereich','Hauptauslieferbereich'],['Nebenauslieferbereich','Nebenauslieferbereich'],['Boxtelefon','Boxtelefon'],['Status'],['Quelle','Quelle / Bemerkung']],target);
     table('Fahrzeuge',data.Fahrzeuge,[['Fahrzeug_ID','ID'],['Kennzeichen'],['Typ'],['zGM_kg','zGM kg'],['Status']],target);
     table('Anhänger',data.Anhaenger,[['Anhaenger_ID','ID'],['Kennzeichen'],['Bauart'],['zGM_kg','zGM kg'],['Status']],target);
     table('Gespräche und nächste Schritte',filter(data.Gespraeche),[['Personalnummer'],['Art'],['Termin'],['Entwicklungsziel','Ziel'],['Massnahme','Maßnahme'],['Unterstuetzung','Unterstützung'],['Nachtermin'],['Status']],target);
@@ -66,7 +66,7 @@
     table('Gesprächsleitfäden einschließlich Bewerbungsgespräch',data.Leitfaden,[['Art'],['Phase'],['Frage_oder_Arbeitsschritt','Frage / Schritt'],['Dokumentation']],target);
     table('Azubi-Lernkatalog: Voraussetzungen und Grenzen',data.Azubi_Katalog,[['Taetigkeit_ID','ID'],['Bereich'],['Taetigkeit','Tätigkeit'],['Voraussetzung'],['Befugnis_Grenze','Befugnis / Grenze'],['Lernnachweis'],['Fachpruefung','Fachprüfung']],target);
     for(const [tab,title] of Object.entries(sourceNames)) {
-      if(group&&!tab.includes(group))continue;
+      if(group && /_(506|604)_/.test(tab) && !tab.includes(group))continue;
       const rows=data[tab]||[];
       const details=document.createElement('details');details.className='panel';
       const summary=document.createElement('summary');summary.textContent=title+' · '+rows.length+' Quellzeilen anzeigen';details.append(summary);
@@ -103,7 +103,7 @@
     [...state.employees].sort((a,b) => (a[1].Nachname || '').localeCompare(b[1].Nachname || '','de')).forEach(([id,row]) => {
       const option = document.createElement('option'); option.value = id; option.textContent = id + ' · ' + [row.Vorname,row.Nachname].join(' '); $('personal-person').append(option);
     });
-    $('personal-summary').textContent = `${state.employees.size} eindeutige Mitarbeiter · ${state.boxes.size} Boxen · ${(data.Import_506_Personal||[]).length+(data.Import_604_Personal||[]).length} Personen in deinen Quelllisten · ${state.assignments.filter(r=>r.current).length} aktuell bestätigte Personenzuordnungen · ${state.issues.length} Prüfhinweise`;
+    $('personal-summary').textContent = `${state.employees.size} eindeutige Mitarbeiter · ${state.boxes.size} Boxen · ${(data.Import_506_Personal||[]).length+(data.Import_604_Personal||[]).length} Personen in den archivierten Personaldateien · ${state.assignments.filter(r=>r.current).length} aktuell bestätigte Personenzuordnungen · ${state.issues.length} Prüfhinweise`;
     state.issues.forEach(message=>{ const li=document.createElement('li'); li.textContent=message; $('personal-issues').append(li); });
     $('personal-private').hidden=false; render();
     $('personal-status').textContent = 'Geschützte Daten geladen. Historische Vorschläge sind keine aktuelle Einsatzplanung. Stand: ' + new Date().toLocaleString('de-DE',{timeZone:'Europe/Berlin'});

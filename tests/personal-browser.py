@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(Path(__file__).resolve().parents[1])))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 master='1WYgh2XPyrQJ1USoEV56LZhsAKcF9AzQmntwdfik943Y'
-tabs=['Boxen','Fahrzeuge','Anhaenger','Zuordnungen','Gespraeche','Einschaetzung','Kriterien','Leitfaden','Azubi_Katalog','Ausbildung','Quellen','Import_506_Personal','Import_604_Personal','Import_506_Stamm','Import_604_Stamm']
+tabs=['Boxen','Fahrzeuge','Anhaenger','Zuordnungen','Gespraeche','Einschaetzung','Kriterien','Leitfaden','Azubi_Katalog','Ausbildung','Quellen','Import_506_Personal','Import_604_Personal','Import_506_Stamm','Import_604_Stamm','Aktuell_506_Stamm','Aktuell_604_Stamm','Import_BKF_20261208']
 book={
 'Boxen':[['Box_ID','Gruppe','Stammgebiet','Status'],['B1','G1','Testgebiet','ZU_PRUEFEN']],
 'Zuordnungen':[['Zuordnung_ID','Personalnummer','Box_ID','Rolle','Status'],['H1','00123456','B1','Erstmonteur','VORSCHLAG'],['OLD','00123456','B1','Erstmonteur','BEENDET']],
@@ -42,9 +42,9 @@ try:
    page.locator('#personal-history').check()
    assert page.get_by_text('Nicht aktuell / nicht bestätigt',exact=True).count()==1
    page.locator('#personal-history').uncheck()
-   assert page.get_by_text('506 - Personal.xlsx · 0 Quellzeilen anzeigen',exact=True).count()==1
+   assert page.get_by_text('Archiv: 506 - Personal.xlsx · 0 Quellzeilen anzeigen',exact=True).count()==1
    page.locator('#personal-group').select_option('604')
-   assert page.get_by_text('506 - Personal.xlsx · 0 Quellzeilen anzeigen',exact=True).count()==0
+   assert page.get_by_text('Archiv: 506 - Personal.xlsx · 0 Quellzeilen anzeigen',exact=True).count()==0
    page.locator('#personal-group').select_option('')
    page.locator('#personal-person').select_option('00123456')
    assert 'Test <script>' in page.locator('#personal-tables').inner_text()

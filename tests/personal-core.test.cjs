@@ -20,3 +20,8 @@ test('same vehicle assigned to different boxes causes conflict',()=>{const secon
 test('ratings require known criteria and do not produce an automatic score',()=>{const r=run([],{Einschaetzung:[{Personalnummer:'123456',Kriterium_ID:'missing',Selbst_1_bis_4:'5'}]});assert.ok(r.issues.some(i=>i.includes('Kriterium')));assert.ok(r.issues.some(i=>i.includes('Skala')));assert.equal(r.score,undefined);});
 test('duplicate assignment identifiers cannot produce confirmed linkage',()=>{const r=run([assignment,assignment]);assert.equal(r.assignments.length,0);assert.ok(r.issues.length);});
 test('blank input rows ignored, duplicate headers rejected',()=>{assert.equal(records([['ID'],[''],['a']]).length,1);assert.throws(()=>records([['ID','ID'],['a','b']]));});
+test('current crew relationship stays separate from unverified vehicle readiness',()=>{
+ const r=run([{...assignment,Fahrzeug_ID:'V1'}],{Fahrzeuge:[{Fahrzeug_ID:'V1',Status:'ZU_PRUEFEN'}]});
+ assert.equal(r.assignments[0].current,true);
+ assert.match(r.assignments[0].resourceWarning,/Fahrzeugstatus/);
+});

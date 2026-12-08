@@ -1,4 +1,4 @@
-const C='athub-shell-v1-8-10-box-order';
+const C='athub-shell-v1-8-11-dec8-update';
 const A=['./','index.html','hub.css?v=1.8.5','hub-sync.js?v=1.8.5','hub-status.json','translogistik.html','mitarbeiter.html','bkf.html','privat.html','projekte-wissen.html','siggi.html','backup-sicherheit.html','einstellungen-hub.html','finanzen.html','styles.css','app.js','finance-core-v8.8.1.js','finance-ui-v8.9.js','finance-vault.js','config.json','manifest.webmanifest','arbeitszeit.html','arbeitszeit.js','arbeitszeit-ui-v1.0.3.js','drive-config.js','meisterbuch-cloud.js','personal-einsatz.html','personal.css','personal-core.js','personal-cloud.js','drive-auth.js','worktime-seed-2026.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(A.map(url=>fetch(url).then(r=>{if(r.ok)c.put(url,r.clone());}).catch(()=>null)))));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim();});
