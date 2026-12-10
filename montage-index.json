@@ -6,7 +6,8 @@
     "typ": "Praxiswissen",
     "titel": "Kundeneinweisung und Montageprüfung",
     "stichworte": "Absaugung Abluft Umluft Filter Booster Zuluft Sockelaustritt Kochfeld Dunstabzug",
-    "url": "projekte-wissen.html#miele-abzug-heading"
+    "url": "projekte-wissen.html#miele-abzug-heading",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Miele",
@@ -15,7 +16,8 @@
     "typ": "Reklamation",
     "titel": "Kondenswasser im Küchensockel",
     "stichworte": "Taupunkt Feuchtigkeit Monteur Checkliste Ursachen Abhilfe",
-    "url": "reklamation-miele-kondenswasser.html"
+    "url": "reklamation-miele-kondenswasser.html",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Musterring",
@@ -26,7 +28,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Musterring",
@@ -37,7 +40,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Musterring",
@@ -48,7 +52,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Musterring",
@@ -59,7 +64,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Musterring",
@@ -70,7 +76,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Musterring",
@@ -81,7 +88,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Musterring",
@@ -92,7 +100,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Musterring",
@@ -103,7 +112,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Musterring",
@@ -114,7 +124,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Musterring",
@@ -125,7 +136,8 @@
     "url": "https://www.musterring.com/de-de/service/downloads/aufbauanweisungen",
     "stichworte": "Montage Aufbau PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -136,7 +148,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=1&tx_solr%5Bq%5D=Nidda",
     "stichworte": "Schrank-Kombination Montage Demontage",
     "artikelnummer": "AA00202G4",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -147,7 +160,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=8&tx_solr%5Bq%5D=Case",
     "stichworte": "Drehtürenschrank Montage Demontage",
     "artikelnummer": "AD6973729",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -158,7 +172,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=10&tx_solr%5Bq%5D=Montclar",
     "stichworte": "Drehtürenschrank Montage Demontage",
     "artikelnummer": "A009F4301",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -169,7 +184,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=11&tx_solr%5Bq%5D=Allrounder",
     "stichworte": "Schrank-Kombination Montage Demontage",
     "artikelnummer": "AG3800HP2",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -180,7 +196,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=26&tx_solr%5Bq%5D=Skat",
     "stichworte": "Drehtürenschrank Montage Demontage",
     "artikelnummer": "AW6680GU3",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -191,7 +208,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=7&tx_solr%5Bq%5D=Hildesheim",
     "stichworte": "Schrankkorpus Montage Demontage",
     "artikelnummer": "AJ8481K58",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -202,7 +220,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=8&tx_solr%5Bq%5D=Homburg",
     "stichworte": "Drehtürenschrank Montage Demontage",
     "artikelnummer": "AN8403103",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -213,7 +232,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=11&tx_solr%5Bq%5D=Case",
     "stichworte": "Drehtürenschrank Montage Demontage",
     "artikelnummer": "AD6983736",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -224,7 +244,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=7&tx_solr%5Bq%5D=Celle",
     "stichworte": "Drehtürenschrank Montage Demontage",
     "artikelnummer": "AM4014875",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -235,7 +256,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=304&tx_solr%5Bq%5D=Essensa",
     "stichworte": "Drehtürenschrank Montage Demontage",
     "artikelnummer": "A811K15K3",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -246,7 +268,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=375&tx_solr%5Bq%5D=Essensa",
     "stichworte": "Drehtürenschrank Montage Demontage",
     "artikelnummer": "A940K57L5",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Rauch",
@@ -257,7 +280,8 @@
     "url": "https://www.rauchmoebel.de/rauch-gruppe/service/montageanleitungen?tx_solr%5Bfilter%5D%5B0%5D=category_stringS%3AMontageanleitung&tx_solr%5Bpage%5D=20&tx_solr%5Bq%5D=Fifty",
     "stichworte": "Drehtürenschrank Montage Demontage",
     "artikelnummer": "AZ6830YR2",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Nobilia",
@@ -268,7 +292,8 @@
     "url": "https://www.nobilia.de/de/services/anleitungen/",
     "stichworte": "Montage PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Nobilia",
@@ -279,7 +304,8 @@
     "url": "https://www.nobilia.de/de/services/anleitungen/",
     "stichworte": "Montage PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Nobilia",
@@ -290,7 +316,8 @@
     "url": "https://www.nobilia.de/de/services/anleitungen/",
     "stichworte": "Montage PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Nobilia",
@@ -301,7 +328,8 @@
     "url": "https://www.nobilia.de/de/services/anleitungen/",
     "stichworte": "Montage PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Nobilia",
@@ -312,7 +340,8 @@
     "url": "https://www.nobilia.de/de/services/anleitungen/",
     "stichworte": "Montage PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Nobilia",
@@ -323,7 +352,8 @@
     "url": "https://www.nobilia.de/de/services/anleitungen/",
     "stichworte": "Montage PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Nobilia",
@@ -334,7 +364,8 @@
     "url": "https://www.nobilia.de/de/services/anleitungen/",
     "stichworte": "Montage PDF",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Blum",
@@ -345,7 +376,8 @@
     "url": "https://www.blum.com/de/de/produkte/scharniersysteme/clip-top-blumotion/verarbeitung-montage/",
     "stichworte": "Scharniere Einstellung",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Blum",
@@ -356,7 +388,8 @@
     "url": "https://www.blum.com/de/de/produkte/boxsysteme/tandembox/verarbeitung-montage/",
     "stichworte": "Schubkasten Auszug",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Blum",
@@ -367,7 +400,8 @@
     "url": "https://www.blum.com/de/de/produkte/boxsysteme/merivobox/verarbeitung-montage/",
     "stichworte": "Schubkasten Auszug",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Blum",
@@ -378,7 +412,8 @@
     "url": "https://www.blum.com/de/de/produkte/scharniersysteme/modul/verarbeitung-montage/",
     "stichworte": "Scharniere",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Blum",
@@ -389,7 +424,8 @@
     "url": "https://www.blum.com/de/de/produkte/klappensysteme/aventos-hl-top/verarbeitung-montage/",
     "stichworte": "Klappe Kraftspeicher",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Blum",
@@ -400,7 +436,8 @@
     "url": "https://www.blum.com/de/de/produkte/klappensysteme/aventos-hk-xs/verarbeitung-montage/",
     "stichworte": "Klappe",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Wimex",
@@ -411,7 +448,8 @@
     "url": "https://montageanleitungen.wimex-online.com/",
     "stichworte": "Schlafzimmer Jugendzimmer",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Germania",
@@ -422,7 +460,8 @@
     "url": "https://www.mygermania.com/de/haeufig-gestellte-fragen/",
     "stichworte": "Kommode Garderobe Schuhschrank",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Nolte Küchen",
@@ -433,7 +472,8 @@
     "url": "https://www.nolte-kuechen.com/de-DE/privatkunden/ueber-nolte/service/kataloge-und-broschueren",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Blum",
@@ -444,7 +484,8 @@
     "url": "https://www.blum.com/de/de/services/montage-einstellung/easy-assembly-app/",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Finori",
@@ -455,7 +496,8 @@
     "url": "https://www.moebelbrotz.de/media/50/b5/88/1663313679/1f6a2c80e0cb1ddb749c6debfdfded42_Montageanleitung.pdf?ts=1716959234",
     "stichworte": "Jesteburg Sconto Jelsi Höffner Hoeffner 120 85 35 4251182708574 002827 Modellzuordnung plausibel Paketetikett abgleichen",
     "artikelnummer": "13346671",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -466,7 +508,8 @@
     "url": "https://www.manualslib.de/manual/566208/Finori-Jac2-137.html",
     "stichworte": "Jesteburg Jelsi Sconto Höffner 120 85 35",
     "artikelnummer": "13346671",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -477,7 +520,8 @@
     "url": "https://d.otto.de/files/acdc23d9-4747-554e-b84c-5825fb84ad5e.pdf",
     "stichworte": "Couchtisch",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -488,7 +532,8 @@
     "url": "https://www.manualslib.de/manual/703966/Finori-Den50-137.html",
     "stichworte": "Esstisch",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -499,7 +544,8 @@
     "url": "https://www.roller.de/medias/sys_master/root/hbe/hd3/12319703302174/1332000600-2899.pdf",
     "stichworte": "Sideboard Goteborg",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -510,7 +556,8 @@
     "url": "https://www.manualslib.de/manual/1036625/Finori-Cuba-Cba3-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -521,7 +568,8 @@
     "url": "https://www.manualslib.de/manual/642874/Finori-Cu3-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -532,7 +580,8 @@
     "url": "https://www.manualslib.de/manual/545659/Finori-Cu3-001.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -543,7 +592,8 @@
     "url": "https://www.manualslib.de/manual/868994/Finori-Cuba-Cu54-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -554,7 +604,8 @@
     "url": "https://www.manualslib.de/manual/1155096/Finori-Bergen-51-Bgn51-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -565,7 +616,8 @@
     "url": "https://www.manualslib.de/manual/1715080/Finori-Bergen-Bgn57-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -576,7 +628,8 @@
     "url": "https://www.manualslib.de/manual/1681417/Finori-Gef51A-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -587,7 +640,8 @@
     "url": "https://www.manualslib.de/manual/1675428/Finori-Crawley-Cog14-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -598,7 +652,8 @@
     "url": "https://www.manualslib.de/manual/1708886/Finori-Ige60A-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -609,7 +664,8 @@
     "url": "https://www.manualslib.de/manual/875191/Finori-Or2-001.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -620,7 +676,8 @@
     "url": "https://www.manualslib.de/manual/1264429/Finori-Fyn20D-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -631,7 +688,8 @@
     "url": "https://www.manualslib.de/manual/738855/Finori-Bli03A-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -642,7 +700,8 @@
     "url": "https://www.manualslib.de/manual/604318/Finori-Cu42-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -653,7 +712,8 @@
     "url": "https://www.manualslib.de/manual/999075/Finori-Cba40A-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -664,7 +724,8 @@
     "url": "https://www.manualslib.de/manual/1059636/Finori-Gbg2-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -675,7 +736,8 @@
     "url": "https://www.manualslib.de/manual/665195/Finori-Bay-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -686,7 +748,8 @@
     "url": "https://www.manualslib.de/manual/1036932/Finori-Sma55A-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -697,7 +760,8 @@
     "url": "https://www.manualslib.de/manual/995838/Finori-Gbg51-196.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -708,7 +772,8 @@
     "url": "https://www.manualslib.de/manual/568507/Finori-Cuo3-016.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -719,7 +784,8 @@
     "url": "https://www.manualslib.de/manual/762096/Finori-Mrh51A-001.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -730,7 +796,8 @@
     "url": "https://www.manualslib.de/manual/1249821/Finori-Cas55A-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -741,7 +808,8 @@
     "url": "https://www.manualslib.de/manual/676541/Finori-Cu55-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -752,7 +820,8 @@
     "url": "https://www.manualslib.de/manual/1192192/Finori-Mzo01B-018.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -763,7 +832,8 @@
     "url": "https://www.manualslib.de/manual/1171637/Finori-Tmb51B-137.html",
     "stichworte": "",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "A – konkreter Beitrag oder Anleitung; Zuordnung prüfen"
   },
   {
     "hersteller": "Finori",
@@ -774,7 +844,8 @@
     "url": "https://www.manualslib.de/brand/finori/mobel.html",
     "stichworte": "609 Anleitungen Modellvarianten Kommoden Schränke Tische Stühle Regale",
     "artikelnummer": "",
-    "geprueft": "2026-12-10"
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
   },
   {
     "hersteller": "Finori",
@@ -785,6 +856,150 @@
     "url": "https://www.manualslib.de/brand/finori/",
     "stichworte": "Alle Kategorien Montage Bedienungsanleitungen",
     "artikelnummer": "",
+    "geprueft": "2026-12-10",
+    "qualitaet": "B – Quelle oder Archiv"
+  },
+  {
+    "hersteller": "Wiemann",
+    "modell": "Drehtürenschrank",
+    "kategorie": "Schränke",
+    "typ": "Montagevideo",
+    "titel": "Montagevideo",
+    "url": "https://www.youtube.com/watch?v=xQKc9IKO1WU",
+    "stichworte": "Aufbau Schrank Türen",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Wiemann",
+    "modell": "Schwebetürenschrank",
+    "kategorie": "Schränke",
+    "typ": "Montagevideo",
+    "titel": "Montagevideo",
+    "url": "https://www.youtube.com/watch?v=CI8LJDe1B2E",
+    "stichworte": "Laufrollen Schienen",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Wiemann",
+    "modell": "Falttürenschrank",
+    "kategorie": "Schränke",
+    "typ": "Hersteller-Videothek",
+    "titel": "Hersteller-Videothek",
+    "url": "https://www.wiemann-online.com/service/service-endkunden",
+    "stichworte": "Falttür Schubkästen",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Trendteam",
+    "modell": "Aktuelles Sortiment",
+    "kategorie": "Möbel",
+    "typ": "Herstellerarchiv",
+    "titel": "Herstellerarchiv",
+    "url": "https://www.trendteam.eu/faq/wo-kann-ich-die-aufbauanleitung-zu-dem-von-mir-bestellten-produkt-finden/",
+    "stichworte": "Aufbauanleitung Produktseite Kommode Wohnwand",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Trendteam",
+    "modell": "Möbel A–Z",
+    "kategorie": "Möbel",
+    "typ": "Externes Anleitungsarchiv",
+    "titel": "Externes Anleitungsarchiv",
+    "url": "https://www.manualslib.de/brand/trendteam/mobel.html",
+    "stichworte": "Aufbauanleitung Servicekarte",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Forte",
+    "modell": "Möbel A–Z",
+    "kategorie": "Möbel",
+    "typ": "Externes Anleitungsarchiv",
+    "titel": "Externes Anleitungsarchiv",
+    "url": "https://www.manualslib.de/brand/forte/mobel.html",
+    "stichworte": "Schrank Kommode Wohnwand",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Express Küchen",
+    "modell": "Küchenmontage",
+    "kategorie": "Küchen",
+    "typ": "Hersteller-Montageanleitung PDF",
+    "titel": "Hersteller-Montageanleitung PDF",
+    "url": "https://www.express-kuechen.de/dam/jcr%3Ae3dae5cd-0a26-42f0-b952-c9d0f0ee7f7d/Express%20K%C3%BCchen%20Montageanleitung.pdf",
+    "stichworte": "Montage Pflege",
+    "qualitaet": "A – konkrete Anleitung",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Express Küchen",
+    "modell": "Service",
+    "kategorie": "Küchen",
+    "typ": "Herstellerarchiv",
+    "titel": "Herstellerarchiv",
+    "url": "https://www.express-kuechen.de/de-DE/homepage/service-bei-express-kuechen",
+    "stichworte": "Montage Pflege Download",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Ballerina Küchen",
+    "modell": "Montage und Beschläge",
+    "kategorie": "Küchen",
+    "typ": "Herstellerarchiv",
+    "titel": "Herstellerarchiv",
+    "url": "https://www.ballerina.de/unternehmen/downloads/montage",
+    "stichworte": "GL grifflos FREE ELEMENTS AMBIA LINE Pivot Pendeltür",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Ballerina Küchen",
+    "modell": "Pivot-Pendeltür",
+    "kategorie": "Küchen",
+    "typ": "Hersteller-Montageanleitung PDF",
+    "titel": "Hersteller-Montageanleitung PDF",
+    "url": "https://www.ballerina-kitchens.eu/media/config/media/content/downloads/montageanleitungen/montageanleitung_pivot-pendeltuer.pdf",
+    "stichworte": "Scharnier Pendeltür Pivot",
+    "qualitaet": "A – konkrete Anleitung",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Hettich",
+    "modell": "Monteurservice",
+    "kategorie": "Beschläge",
+    "typ": "Herstellerportal",
+    "titel": "Herstellerportal",
+    "url": "https://www.hettich.com/de-de/monteure",
+    "stichworte": "Ersatzteile Montage Einstellung Academy Scharnier Schubkasten",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Hettich",
+    "modell": "Mediathek",
+    "kategorie": "Beschläge",
+    "typ": "Herstellerarchiv",
+    "titel": "Herstellerarchiv",
+    "url": "https://diy.hettich.com/de-de/services-bei-diy/hettich-mediathek",
+    "stichworte": "PDF Katalog Videos",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
+    "geprueft": "2026-12-10"
+  },
+  {
+    "hersteller": "Salice",
+    "modell": "Montageanleitungen",
+    "kategorie": "Beschläge",
+    "typ": "Herstellerarchiv",
+    "titel": "Herstellerarchiv",
+    "url": "https://www.salice.com/ww/de/download/montageanleitungen",
+    "stichworte": "Scharniere Auszüge Schiebetüren Excessories",
+    "qualitaet": "B – Herstellerquelle oder Archiv",
     "geprueft": "2026-12-10"
   }
 ]
