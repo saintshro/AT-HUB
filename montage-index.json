@@ -1,0 +1,20 @@
+[
+  {
+    "hersteller": "Miele",
+    "modell": "TwoInOne KMDA",
+    "kategorie": "Küchen",
+    "typ": "Praxiswissen",
+    "titel": "Kundeneinweisung und Montageprüfung",
+    "stichworte": "Absaugung Abluft Umluft Filter Booster Zuluft Sockelaustritt Kochfeld Dunstabzug",
+    "url": "projekte-wissen.html#miele-abzug-heading"
+  },
+  {
+    "hersteller": "Miele",
+    "modell": "TwoInOne KMDA",
+    "kategorie": "Küchen",
+    "typ": "Reklamation",
+    "titel": "Kondenswasser im Küchensockel",
+    "stichworte": "Taupunkt Feuchtigkeit Monteur Checkliste Ursachen Abhilfe",
+    "url": "reklamation-miele-kondenswasser.html"
+  }
+]
