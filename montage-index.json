@@ -5429,5 +5429,29 @@
     "artikelnummer": "",
     "qualitaet": "B – Quellenverweis; konkrete Ausführung prüfen",
     "recherchiert": "2026-12-10"
+  },
+  {
+    "hersteller": "BLANCO",
+    "modell": "SELECT II",
+    "kategorie": "Küchen",
+    "artikelnummer": "",
+    "geprueft": "2026-12-18",
+    "qualitaet": "A – Herstelleranleitung; Modellzuordnung prüfen",
+    "typ": "Montageanleitung PDF",
+    "titel": "Front justieren – Seite 4, Schritte 15–17",
+    "stichworte": "Müllsystem Abfallsystem Müllauszug Frontauszug Frontanbindung Frontjustierung Front einstellen Höhe Neigung seitlich Torx T20",
+    "url": "https://www.lapetek.fi/Images/productpics/ao/select_II.pdf#page=4"
+  },
+  {
+    "hersteller": "BLANCO",
+    "modell": "SELECT II",
+    "kategorie": "Küchen",
+    "artikelnummer": "",
+    "geprueft": "2026-12-18",
+    "qualitaet": "A – Herstelleranleitung; Modellzuordnung prüfen",
+    "typ": "Montagevideo",
+    "titel": "Einbau und Frontmontage – Modelljahr 2021",
+    "stichworte": "Müllsystem Abfallsystem Müllauszug Frontauszug Front montieren Einbau Video BLANCO Germany",
+    "url": "https://www.youtube.com/watch?v=11V--AmhF2Q"
   }
 ]
