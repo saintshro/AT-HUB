@@ -36,7 +36,7 @@ async function runSearch(search,failBlanco=false) {
  const root={dataset:{montageSearch:'full'},querySelector:selector=>identifiers[selector]};
  const box={document:{querySelector:()=>root,head:element(),createElement:()=>element()},
   URL,URLSearchParams,location:new URL('https://example.test/AT-HUB/projekte-wissen.html?q='+encodeURIComponent(search)),
-  fetch:async url=>({ok:!(url==='montage-blanco.json'&&failBlanco),json:async()=>url==='montage-blanco.json'?blanco:core})};
+  fetch:async url=>({ok:!(url==='montage-blanco.json'&&failBlanco),json:async()=>url==='montage-blanco.json'?blanco:url==='montage-index.json'?core:[]})};
  await vm.runInNewContext(read('montage-search.js'),box);
  await new Promise(setImmediate);
  return {out,status};
