@@ -287,25 +287,59 @@
     "hersteller": "Nobilia",
     "modell": "nBOX",
     "kategorie": "Küchen",
-    "typ": "Hersteller-Downloadbereich",
-    "titel": "Montage ab Kollektion 2025",
+    "typ": "Montageanleitung",
+    "titel": "Küchenmontage ab Kollektion 2025",
     "url": "https://www.nobilia.de/de/services/anleitungen/",
-    "stichworte": "Montage PDF",
+    "stichworte": "nobilia nobila Geschirrspüler Arbeitsplatten Wandschränke Hängeschränke Kippsicherung Schubkästen Auszüge Schubladen Sockel",
     "artikelnummer": "",
-    "geprueft": "2026-12-10",
-    "qualitaet": "B – Quelle oder Archiv"
+    "geprueft": "2026-12-21",
+    "qualitaet": "A – Originalanleitung",
+    "downloads": [
+      {
+        "label": "Original-Montageanleitung (PDF)",
+        "url": "https://www.nobilia.de/fileadmin/assets_extranet/downloads/produktinformationen/Montageanleitungen/nobilia_Montageanleitung_nBOX_Buch1_DE_EN_IT_FI_FR_ES_HR_RO_NL_SE_SI_AR_092026.pdf"
+      },
+      {
+        "label": "Geschirrspüler · S. 41",
+        "url": "https://www.nobilia.de/fileadmin/assets_extranet/downloads/produktinformationen/Montageanleitungen/nobilia_Montageanleitung_nBOX_Buch1_DE_EN_IT_FI_FR_ES_HR_RO_NL_SE_SI_AR_092026.pdf#page=41"
+      },
+      {
+        "label": "Kippsicherung · S. 45",
+        "url": "https://www.nobilia.de/fileadmin/assets_extranet/downloads/produktinformationen/Montageanleitungen/nobilia_Montageanleitung_nBOX_Buch1_DE_EN_IT_FI_FR_ES_HR_RO_NL_SE_SI_AR_092026.pdf#page=45"
+      },
+      {
+        "label": "Arbeitsplatten · S. 58",
+        "url": "https://www.nobilia.de/fileadmin/assets_extranet/downloads/produktinformationen/Montageanleitungen/nobilia_Montageanleitung_nBOX_Buch1_DE_EN_IT_FI_FR_ES_HR_RO_NL_SE_SI_AR_092026.pdf#page=58"
+      },
+      {
+        "label": "Wandschränke · S. 67",
+        "url": "https://www.nobilia.de/fileadmin/assets_extranet/downloads/produktinformationen/Montageanleitungen/nobilia_Montageanleitung_nBOX_Buch1_DE_EN_IT_FI_FR_ES_HR_RO_NL_SE_SI_AR_092026.pdf#page=67"
+      },
+      {
+        "label": "Schubkästen und Frontauszüge · S. 82",
+        "url": "https://www.nobilia.de/fileadmin/assets_extranet/downloads/produktinformationen/Montageanleitungen/nobilia_Montageanleitung_nBOX_Buch1_DE_EN_IT_FI_FR_ES_HR_RO_NL_SE_SI_AR_092026.pdf#page=82"
+      }
+    ],
+    "hinweis": "Ausgabe 09/2026. Für ältere Küchen die Anleitung bis Kollektion 2024 wählen."
   },
   {
     "hersteller": "Nobilia",
-    "modell": "Line N",
+    "modell": "LINE N Beleuchtung ab Kollektion 2025",
     "kategorie": "Beleuchtung",
-    "typ": "Hersteller-Downloadbereich",
-    "titel": "Beleuchtung ab Kollektion 2025",
+    "typ": "Montageanleitung",
+    "titel": "Ergänzung zur Küchenmontage",
     "url": "https://www.nobilia.de/de/services/anleitungen/",
-    "stichworte": "Montage PDF",
+    "stichworte": "nobilia nobila LineN Licht LED Griffprofil grifflos",
     "artikelnummer": "",
-    "geprueft": "2026-12-10",
-    "qualitaet": "B – Quelle oder Archiv"
+    "geprueft": "2026-12-21",
+    "qualitaet": "A – Originalanleitung",
+    "downloads": [
+      {
+        "label": "Original-Anleitung Beleuchtung (PDF)",
+        "url": "https://www.nobilia.de/fileadmin/assets_extranet/downloads/produktinformationen/Montageanleitungen/nobilia_Montageanleitung_LineN_Beleuchtung_112024.pdf"
+      }
+    ],
+    "hinweis": "Separate Anleitung zur LINE N Beleuchtung ab Kollektion 2025."
   },
   {
     "hersteller": "Nobilia",
@@ -345,27 +379,45 @@
   },
   {
     "hersteller": "Nobilia",
-    "modell": "Küchen bis 2024",
+    "modell": "Küchen bis Kollektion 2024",
     "kategorie": "Küchen",
-    "typ": "Hersteller-Downloadbereich",
-    "titel": "Montageanleitung bis Kollektion 2024",
+    "typ": "Montageanleitung",
+    "titel": "Buch 1 · Küchenmontage",
     "url": "https://www.nobilia.de/de/services/anleitungen/",
-    "stichworte": "Montage PDF",
+    "stichworte": "nobilia nobila Altbestand Unterschränke Hängeschränke Kippsicherung Arbeitsplatten Spülenblende",
     "artikelnummer": "",
-    "geprueft": "2026-12-10",
-    "qualitaet": "B – Quelle oder Archiv"
+    "geprueft": "2026-12-21",
+    "qualitaet": "A – Originalanleitung",
+    "downloads": [
+      {
+        "label": "Original-Montageanleitung (PDF)",
+        "url": "https://www.nobilia.de/fileadmin/assets/services/anleitungen/nobilia_Montageanleitung_Buch1_DE_EN_IT_FI_FR_ES_HR_RO_NL_SE_SI_AR_112022.pdf"
+      }
+    ],
+    "hinweis": "Hersteller-Zuordnung: bis Kollektion 2024."
   },
   {
     "hersteller": "Nobilia",
-    "modell": "Line N bis 2024",
+    "modell": "LINE N bis Kollektion 2024",
     "kategorie": "Küchen",
-    "typ": "Hersteller-Downloadbereich",
-    "titel": "Montageanleitung bis Kollektion 2024",
+    "typ": "Montageanleitung",
+    "titel": "Grifflose Küchen",
     "url": "https://www.nobilia.de/de/services/anleitungen/",
-    "stichworte": "Montage PDF",
+    "stichworte": "nobilia nobila LineN Griffprofil grifflos Altbestand",
     "artikelnummer": "",
-    "geprueft": "2026-12-10",
-    "qualitaet": "B – Quelle oder Archiv"
+    "geprueft": "2026-12-21",
+    "qualitaet": "A – Originalanleitung",
+    "downloads": [
+      {
+        "label": "Original-Montageanleitung (PDF)",
+        "url": "https://www.nobilia.de/fileadmin/assets/services/anleitungen/nobilia_Montageanleitung_LINE-N_112022.pdf"
+      },
+      {
+        "label": "LINE N Beleuchtung bis Kollektion 2024 (PDF)",
+        "url": "https://www.nobilia.de/fileadmin/assets/services/anleitungen/nobilia_Montageanleitung_Line_N_Beleuchtung.pdf"
+      }
+    ],
+    "hinweis": "Hersteller-Zuordnung: bis Kollektion 2024."
   },
   {
     "hersteller": "Blum",
@@ -465,15 +517,26 @@
   },
   {
     "hersteller": "Nolte Küchen",
-    "modell": "Montage",
+    "modell": "Küchenmontage · Ausgabe 2023",
     "kategorie": "Küchen",
-    "typ": "Herstellerarchiv",
-    "titel": "Montageanleitung im Downloadbereich",
+    "typ": "Montageanleitung",
+    "titel": "Montagehandbuch",
     "url": "https://www.nolte-kuechen.com/de-DE/privatkunden/ueber-nolte/service/kataloge-und-broschueren",
-    "stichworte": "",
+    "stichworte": "Nolteküchen Wandmontage Aufhängeschiene Sockelfüße Hängeschränke Wandschränke übertief Arbeitsplatten Kippsicherung Schubkästen Auszüge Schubladen 235900",
     "artikelnummer": "",
-    "geprueft": "2026-12-10",
-    "qualitaet": "B – Quelle oder Archiv"
+    "geprueft": "2026-12-21",
+    "qualitaet": "A – Originalanleitung",
+    "downloads": [
+      {
+        "label": "Original-Montageanleitung (PDF)",
+        "url": "https://www.nolte-kuechen.com/dam/jcr%3Aedaa2077-1da1-4c16-879e-76013169fe1f/NK_Montageanleitung_2023_T-Nr235900_DE_GB_FR_NL_ES_Web.pdf"
+      },
+      {
+        "label": "Offizielle Montagevideos",
+        "url": "https://www.nolte-kuechen.com/de-DE/fachhaendler-und-planer/akademie/montage-mediathek"
+      }
+    ],
+    "hinweis": "Gedruckte Seiten: Schubkästen 22–23, Arbeitsplatten 36–47, übertiefe Hängeschränke 52–53. Das PDF zeigt Doppelseiten."
   },
   {
     "hersteller": "Blum",
@@ -5593,5 +5656,24 @@
     "pdf": "https://www.haefele.de/prod-live/static/WFS/Haefele-HDE-Site/-/Haefele/de_DE/pim/documents/ins-doc-04618835.pdf",
     "anleitungsstand": "2020-11-05",
     "einordnung": "Neu erschlossene Bestandsquelle; keine bestätigte Modellneuheit im Berichtszeitraum"
+  },
+  {
+    "hersteller": "Nobilia",
+    "modell": "LINE N ab Kollektion 2025",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "Grifflose Küchen",
+    "url": "https://www.nobilia.de/de/services/anleitungen/",
+    "stichworte": "nobilia nobila LineN Griffprofil grifflos",
+    "artikelnummer": "",
+    "geprueft": "2026-12-21",
+    "qualitaet": "A – Originalanleitung",
+    "downloads": [
+      {
+        "label": "Original-Montageanleitung (PDF)",
+        "url": "https://www.nobilia.de/fileadmin/assets_extranet/downloads/produktinformationen/Montageanleitungen/nobilia_Montageanleitung_LineN_112024.pdf"
+      }
+    ],
+    "hinweis": "Gilt laut Hersteller-Downloadbereich ab Kollektion 2025."
   }
 ]
