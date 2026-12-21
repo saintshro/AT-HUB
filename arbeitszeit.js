@@ -2,9 +2,18 @@
   const $ = (id) => document.getElementById(id);
   const storeKey = "athubWorktimeV103";
   const syncKey = "athubWorktimeSync";
-  const appVersion = "1.0.9";
+  const appVersion = "1.0.13";
   const dateFmt = new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+  const masterYears = [2026, 2027];
+  const loadedYears = new Set();
+  const masterRequest = new Map();
   let viewDate = new Date();
+  const requestedYear = Number(new URLSearchParams(location.search).get("jahr"));
+  if (masterYears.includes(requestedYear)) viewDate = new Date(requestedYear, 0, 1);
+  if (viewDate.getFullYear() > 2027) viewDate = new Date(2027, 11, 1);
+  if (viewDate.getFullYear() < 2026) viewDate = new Date(2026, 0, 1);
+  viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1);
+  const isMasterSource = (source) => /^drive-calendar-20(?:26|27)$/.test(source || "");
   let entries = readJson(storeKey, {});
   let sync = readJson(syncKey, { url: "", token: "" });
   let recoveryCandidate = null;
@@ -112,6 +121,14 @@
     if (!calendar) return;
     const year = viewDate.getFullYear();
     const month = viewDate.getMonth();
+    const yearSelect = $("wtYearSelect");
+    if (yearSelect) yearSelect.value = String(year);
+    const yearHelp = $("wtMaster2027");
+    if (yearHelp) yearHelp.hidden = year !== 2027;
+    const upload = $("wtPushAllBtn");
+    if (upload) upload.hidden = year !== 2026 || window.ATHubDrive?.isConnected();
+    if ($("wtPrevMonth")) $("wtPrevMonth").disabled = year <= 2026 && month === 0;
+    if ($("wtNextMonth")) $("wtNextMonth").disabled = year >= 2027 && month === 11;
     const first = new Date(year, month, 1);
     const last = new Date(year, month + 1, 0);
     const pad = (first.getDay() + 6) % 7;
@@ -229,6 +246,7 @@
   }
 
   function openModal(date) {
+    const readOnly = !String(date).startsWith("2026-");
     const entry = applyTaxDefaults(entries[date] || { date });
     const commute = commuteRoundTripKm(entry);
     const business = businessTravelKm(entry);
@@ -256,6 +274,12 @@
     check("wtCompanyVehicle", entry.companyVehicle || entry.vehicleType === "Dienstfahrzeug");
     check("wtBreakfastIncluded", entry.breakfastIncluded);
     check("wtEmployerAllowance", entry.employerAllowance || entry.employerReportsAllowanceToTaxOffice);
+    $("wtForm")?.querySelectorAll('input:not([type="hidden"]), select, textarea, button').forEach((control) => {
+      if (control.id !== "wtCancelBtn" && control.id !== "wtCloseBtn") control.disabled = readOnly;
+    });
+    if ($("wtQuickbar")) $("wtQuickbar").hidden = readOnly;
+    if ($("wtCancelBtn")) $("wtCancelBtn").textContent = readOnly ? "Schließen" : "Abbrechen";
+    setFormMessage(readOnly ? "2027 ist eine Ansicht. Änderungen bitte in Google Tabellen eintragen." : "");
     $("wtModal").hidden = false;
   }
 
@@ -306,7 +330,7 @@
   async function saveEntry(event) {
     event.preventDefault();
     const entry = collectEntry();
-    if (!entry.date) return;
+    if (!entry.date?.startsWith("2026-")) return;
     entries[entry.date] = entry;
     saveLocal();
     $("wtModal").hidden = true;
@@ -317,7 +341,7 @@
 
   async function clearEntry() {
     const date = $("wtDate").value;
-    if (date) {
+    if (date?.startsWith("2026-")) {
       delete entries[date];
       saveLocal();
       $("wtModal").hidden = true;
@@ -360,19 +384,27 @@
 
 
   // Führende Quelle: privater Google-Arbeitszeitkalender, nicht lokale Browser-Daten.
-  async function loadMasterSheet() {
+  async function loadMasterSheet(year = viewDate.getFullYear()) {
+    if (!masterYears.includes(year)) return;
+    const request = Symbol();
+    masterRequest.set(year, request);
+    const active = () => viewDate.getFullYear() === year && masterRequest.get(year) === request;
+    const report = (message, tone) => { if (active()) setSyncStatus(message, tone); };
     if (!window.ATHubDrive?.isConnected()) {
       setSyncStatus("Bitte Google Drive verbinden, um die Mastertabelle zu laden", "open");
       return;
     }
-    setSyncStatus("Lade Arbeitszeiten aus der Mastertabelle ...", "sync");
+    report(`Lade Kalender ${year} aus der Mastertabelle …`, "sync");
     try {
-      const rows = await window.ATHubDrive.readWorktimeMaster();
+      const rows = await window.ATHubDrive.readWorktimeMaster(year);
+      if (masterRequest.get(year) !== request) return;
       if (rows.length < 300) throw new Error("Mastertabelle ist nicht vollständig");
       let imported = 0;
       rows.forEach((r) => {
         const date = String(r[0] || "").trim();
-        if (!/^2026-\d{2}-\d{2}$/.test(date)) return;
+        if (!date.startsWith(`${year}-`) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+        // Bereits vorhandene lokale 2027-Einträge nie durch Soll-Zeilen überschreiben.
+        if (year === 2027 && entries[date] && !isMasterSource(entries[date].source)) return;
         const note = String(r[14] || "");
         const overnightNote = String(r[17] || "");
         const isTrue = (v) => /^(true|wahr|ja|1)$/i.test(String(v || ""));
@@ -399,7 +431,7 @@
           breakfastIncluded: isTrue(r[16]),
           businessTrip: isExternal,
           endNextDay: time(r[7]) && time(r[6]) && time(r[7]) < time(r[6]),
-          source: "drive-calendar-2026"
+          source: `drive-calendar-${year}`
         };
         // In der Mastertabelle gespeicherte Werte haben Vorrang vor alten lokalen Ständen.
         entries[date] = normalizeDriveEntry(masterEntry, date);
@@ -409,9 +441,10 @@
       saveLocal();
       renderCalendar();
       localStorage.setItem("athubWorktimeLastSync", new Date().toISOString());
-      setSyncStatus(`Mastertabelle geladen (${imported} Kalendertage)`, "ok");
+      loadedYears.add(year);
+      report(`Kalender ${year} geladen (${imported} Kalendertage) · Ansicht`, "ok");
     } catch (error) {
-      setSyncStatus(`Mastertabelle konnte nicht geladen werden: ${String(error?.message || "unbekannter Fehler")}`, "open");
+      report(`Kalender ${year} konnte nicht geladen werden: ${String(error?.message || "unbekannter Fehler")}`, "open");
     }
   }
 
@@ -522,7 +555,7 @@
     next.status = normalizeStatus(next.status, next);
     const text = [next.workplace, next.externalLocation, next.task, next.description, next.ort, next.overnightPlace, next.travelRoute].join(" ");
     const status = next.status;
-    const fromDrive = next.source === "drive-calendar-2026" || next.source === "drive";
+    const fromDrive = isMasterSource(next.source) || next.source === "drive";
 
     if (status === "A" && !next.start && !next.end && (!fromDrive || shouldUseHistoricalDefaultTime(next.date))) {
       next.start = "06:30";
@@ -878,7 +911,7 @@
       if (!entry || typeof entry !== "object") return;
       const date = entry.date || entry.datum || entry.id || key;
       if (!date) return;
-      const fromDrive = entry.source === "drive-calendar-2026" || entry.source === "drive" || entry.rowNumber;
+      const fromDrive = isMasterSource(entry.source) || entry.source === "drive" || entry.rowNumber;
       const next = fromDrive ? normalizeDriveEntry(entry, date) : normalizeLocalEntry(entry, date);
       const nextKey = next.date || date;
       normalized[nextKey] = next;
@@ -899,7 +932,7 @@
     }
 
     const list = Object.values(entries)
-      .filter((entry) => entry.date || entry.datum || entry.id)
+      .filter((entry) => String(entry.date || entry.datum || entry.id || "").startsWith("2026-"))
       .map((entry) => applyTaxDefaults(entry))
       .sort((a, b) => String(a.date).localeCompare(String(b.date)));
     if (!list.length) {
@@ -1109,7 +1142,7 @@
     const lastValue = localStorage.getItem("athubWorktimeLastSync");
     if (last) last.textContent = lastValue ? new Date(lastValue).toLocaleString("de-DE") : "-";
     const badge = $("wtFormMessage");
-    if (badge) badge.textContent = text;
+    if (badge && ($("wtModal")?.hidden || $("wtDate")?.value.startsWith("2026-"))) badge.textContent = text;
   }
 
   function setFormMessage(text) {
@@ -1151,12 +1184,34 @@
     if (masterRestoreButton && !["127.0.0.1", "localhost"].includes(location.hostname)) {
       masterRestoreButton.hidden = true;
     }
-    $("wtPrevMonth")?.addEventListener("click", () => { viewDate.setMonth(viewDate.getMonth() - 1); renderCalendar(); });
-    $("wtNextMonth")?.addEventListener("click", () => { viewDate.setMonth(viewDate.getMonth() + 1); renderCalendar(); });
-    $("wtTodayBtn")?.addEventListener("click", () => { viewDate = new Date(); renderCalendar(); });
+    function setView(year, month) {
+      const proposed = new Date(year, month, 1);
+      const nextYear = proposed.getFullYear();
+      if (!masterYears.includes(nextYear)) return;
+      const changedYear = nextYear !== viewDate.getFullYear();
+      viewDate = proposed;
+      renderCalendar();
+      if (changedYear && window.ATHubDrive?.isConnected()) {
+        if (!loadedYears.has(nextYear)) void loadMasterSheet(nextYear);
+        else setSyncStatus(`Kalender ${nextYear} · geladene Ansicht`, "ok");
+      }
+    }
+    $("wtPrevMonth")?.addEventListener("click", () => setView(viewDate.getFullYear(), viewDate.getMonth() - 1));
+    $("wtNextMonth")?.addEventListener("click", () => setView(viewDate.getFullYear(), viewDate.getMonth() + 1));
+    $("wtTodayBtn")?.addEventListener("click", () => {
+      const now = new Date();
+      setView(now.getFullYear(), now.getMonth());
+    });
+    $("wtYearSelect")?.addEventListener("change", (event) => setView(Number(event.target.value), 0));
     $("wtYearBtn")?.addEventListener("click", () => document.querySelector('[data-wt-panel="year"]')?.click());
     $("wtConnectBtn")?.addEventListener("click", connectPrivateDrive);
-    $("wtSyncBtn")?.addEventListener("click", loadFromDrive);
+    $("wtSyncBtn")?.addEventListener("click", () => {
+      if (viewDate.getFullYear() === 2027 && !window.ATHubDrive?.isConnected()) {
+        setSyncStatus("Bitte Google Drive verbinden, um den Kalender 2027 zu laden.", "open");
+        return;
+      }
+      void loadFromDrive();
+    });
     $("wtPushAllBtn")?.addEventListener("click", pushAllLocalToDrive);
     masterRestoreButton?.addEventListener("click", restoreCalendarMaster);
     $("wtRecoveryBtn")?.addEventListener("click", checkDriveRecovery);

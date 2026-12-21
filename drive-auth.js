@@ -177,10 +177,11 @@
 
   // Der Arbeitszeit-Master wird nur mit dem Google-Token des angemeldeten Nutzers gelesen.
   // Keine privaten Tabellenwerte werden im öffentlichen GitHub-Repository gespeichert.
-  async function readWorktimeMaster() {
+  async function readWorktimeMaster(year = 2026) {
+    if (![2026, 2027].includes(year)) throw new Error("Für dieses Jahr ist keine Mastertabelle eingerichtet");
     if (!accessToken) throw new Error("Bitte zuerst Google Drive verbinden");
     const spreadsheetId = "16vAyVqq609U_ZDETvcE8yJM5kMEWAHtp7iB2ndohd1E";
-    const range = encodeURIComponent("'Kalender 2026'!A2:R367");
+    const range = encodeURIComponent(`'Kalender ${year}'!A2:R${year === 2026 ? 367 : 366}`);
     const response = await fetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values/${range}?valueRenderOption=FORMATTED_VALUE`,
       { headers: { Authorization: `Bearer ${accessToken}` }, cache: "no-store" }

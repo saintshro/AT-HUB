@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b0d10">
   <title>AT HUB · Arbeitszeitkalender</title>
-  <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="hub.css?v=1.8.6">
 </head>
 <body>
 <div class="shell">
@@ -31,17 +31,17 @@
         <h1>Arbeitszeitkalender</h1>
         <p class="lead">Arbeitszeit, Box, Büro, externe Einsätze, Meisterschule und Übernachtungen – mit Monatsliste und Schnellregeln für wiederkehrende Tage.</p>
       </div>
-      <div class="badge">Arbeitszeit v1.0.8 · Drive-Kalender 2026</div>
+      <div class="badge">Arbeitszeit v1.0.13 · 2026 und 2027</div>
     </div>
 
     <section class="wt-syncbar" aria-label="Synchronisierung">
       <div>
         <strong>☁️ <span data-athub-sync-status>Drive nicht verbunden</span></strong>
-        <div class="subtle">Letzter Sync: <span data-athub-last-sync>–</span> · Änderungen werden direkt im Reiter Kalender 2026 gesichert.</div>
+        <div class="subtle">Letzter Sync: <span data-athub-last-sync>–</span> · Die Anmeldung liest die Mastertabelle. Für Änderungen in 2027 bitte Google Tabellen öffnen.</div>
       </div>
       <div class="wt-actions">
         <button class="secondary-btn" id="wtConnectBtn" type="button">Mit Google Drive verbinden</button>
-        <button class="secondary-btn" id="wtSyncBtn" type="button">Jetzt synchronisieren</button>
+        <button class="secondary-btn" id="wtSyncBtn" type="button">Masterdaten neu laden</button>
         <button class="secondary-btn" id="wtPushAllBtn" type="button">Lokale Daten hochladen</button>
         <button class="secondary-btn" id="wtImportMasterBtn" type="button">Kalender-Master wiederherstellen</button>
         <button class="secondary-btn" id="wtRecoveryBtn" type="button">Drive-Versionen prüfen</button>
@@ -51,14 +51,22 @@
     <section class="wt-toolbar">
       <div class="wt-month-nav">
         <button type="button" class="secondary-btn" id="wtPrevMonth" aria-label="Vorheriger Monat">‹</button>
-        <button type="button" class="wt-month-button" id="wtMonthLabel">September 2026</button>
+        <strong class="wt-month-button" id="wtMonthLabel" aria-live="polite">Kalender</strong>
         <button type="button" class="secondary-btn" id="wtNextMonth" aria-label="Nächster Monat">›</button>
       </div>
       <div class="wt-actions">
+        <label class="wt-year-choice">Jahr <select id="wtYearSelect">
+          <option value="2026">2026</option><option value="2027">2027</option>
+        </select></label>
         <button type="button" class="secondary-btn" id="wtTodayBtn">Heute</button>
         <button type="button" class="secondary-btn" id="wtYearBtn">Jahresübersicht</button>
       </div>
     </section>
+
+    <div class="wt-calendar-help" id="wtMaster2027" hidden>
+      <p class="subtle">2027 ist im HUB eine Ansicht. Trage Änderungen im Google-Tab ein und lade dann hier die Masterdaten neu.</p>
+      <a class="secondary-btn" href="https://docs.google.com/spreadsheets/d/16vAyVqq609U_ZDETvcE8yJM5kMEWAHtp7iB2ndohd1E/edit#gid=270027" target="_blank" rel="noopener noreferrer">Kalender 2027 in Google Tabellen bearbeiten ↗</a>
+    </div>
 
     <section class="wt-kpis" id="wtKpis" aria-label="Monatsauswertung"></section>
 
@@ -67,7 +75,7 @@
         <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
       </div>
       <div class="wt-calendar" id="wtCalendar"></div>
-      <p class="subtle wt-note">A = Arbeitstag · E = extern oder Meisterschule. Drive berechnet Pause, Arbeitszeit und Steuerreiter aus dem Kalender 2026.</p>
+      <p class="subtle wt-note">A = Arbeitstag · E = extern oder Meisterschule. Die Auswertungen beziehen sich auf das gewählte Jahr.</p>
     </section>
 
     <section class="wt-panel wt-year-panel" id="wtYearPanel" hidden>
@@ -75,7 +83,7 @@
       <div class="wt-year-table-wrap"><table class="wt-year-table" id="wtYearTable"></table></div>
     </section>
 
-    <footer>AT HUB · Arbeitszeit v1.0.8 · Übersicht schafft Klarheit.</footer>
+    <footer>AT HUB · Arbeitszeit v1.0.13 · Übersicht schafft Klarheit.</footer>
   </main>
 </div>
 
@@ -186,8 +194,8 @@
 
 <script src="hub-sync.js"></script>
 <script src="drive-config.js?v=1.0.12"></script>
-<script src="drive-auth.js?v=1.0.12"></script>
-<script src="arbeitszeit.js?v=1.0.12"></script>
-<script src="arbeitszeit-ui-v1.0.3.js?v=1.0.8"></script>
+<script src="drive-auth.js?v=1.0.13"></script>
+<script src="arbeitszeit.js?v=1.0.13"></script>
+<script src="arbeitszeit-ui-v1.0.3.js?v=1.0.13"></script>
 </body>
 </html>

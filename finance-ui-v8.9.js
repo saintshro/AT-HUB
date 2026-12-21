@@ -24,7 +24,7 @@
       </div>
       <div class="right" style="display:flex;align-items:center;gap:10px">
         <b>${money(d.amount)}</b>
-        <button class="toggle ${isOpen?"on":""}" onclick="toggleDue('${d.id}')">${isOpen?"offen ✓":"gebucht"}</button>
+        <button class="toggle ${isOpen?"on":""}" type="button" data-finance-due="${esc(d.id)}">${isOpen?"offen ✓":"gebucht"}</button>
       </div>
     </div>`;
   }
@@ -91,6 +91,10 @@
   };
 
   function wireV89(){
+    $("#dues")?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-finance-due]");
+      if (button) toggleDue(button.dataset.financeDue);
+    });
     const card=$("#futureCard");
     const panel=$("#duesPanel");
     if(card&&panel){

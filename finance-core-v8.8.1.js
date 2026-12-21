@@ -54,7 +54,8 @@ function esc(value) {
 
 function fmt(value) {
   if (!value) return "-";
-  return new Date(value).toLocaleDateString("de-DE");
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(value) ? localFinanceDate(value) : new Date(value);
+  return date.toLocaleDateString("de-DE");
 }
 
 function getFinanceCycle(now = new Date()) {
@@ -90,20 +91,34 @@ function expandRecurrences(cycle) {
   const items = Array.isArray(config.recurrences) ? config.recurrences : [];
   return items
     .filter((item) => item.active !== false)
-    .map((item, index) => ({
-      id: item.id || `rec_${index}`,
-      name: item.name || item.title || "Fixkosten",
-      date: dueDateForCycle(item.day || item.dueDay || 15, cycle),
-      amount: Math.abs(Number(item.amount || 0)),
-      note: item.note || "wiederkehrend"
-    }));
+    .map((item, index) => {
+      const date = dueDateForCycle(item.day || item.dueDay || 15, cycle);
+      return {
+        id: `rec${JSON.stringify([item.id || index, date])}`,
+        name: item.name || item.title || "Fixkosten",
+        date,
+        amount: Math.abs(Number(item.amount || 0)),
+        note: item.note || "wiederkehrend"
+      };
+    })
+    .filter((item) => item.date && item.date < cycle.end);
+}
+
+function localFinanceDate(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Date(year, month - 1, day);
 }
 
 function dueDateForCycle(day, cycle) {
-  const start = new Date(cycle.start);
-  const date = new Date(start.getFullYear(), start.getMonth(), Number(day) || 15);
-  if (date < start) date.setMonth(date.getMonth() + 1);
-  return toIsoDate(date);
+  const start = localFinanceDate(cycle.start);
+  const wanted = Math.max(1, Math.min(31, Math.trunc(Number(day) || 15)));
+  const occurrence = (offset) => {
+    const year = start.getFullYear(), month = start.getMonth() + offset;
+    const last = new Date(year, month + 1, 0).getDate();
+    return new Date(year, month, Math.min(wanted, last));
+  };
+  const inStartMonth = occurrence(0);
+  return toIsoDate(inStartMonth < start ? occurrence(1) : inStartMonth);
 }
 
 function reserveRows() {
@@ -144,6 +159,11 @@ function showTab(id) {
 }
 
 function wireFinanceCore() {
+  $("#manualBalance")?.addEventListener("click", () => {
+    const firstTab = document.querySelector("[data-tab]");
+    if (firstTab) showTab(firstTab.dataset.tab);
+    $("#bal")?.focus();
+  });
   document.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", () => showTab(button.dataset.tab)));
   $("#saveBal")?.addEventListener("click", () => {
     const value = Number($("#bal")?.value || 0);
@@ -164,13 +184,8 @@ $("#sync")?.addEventListener("click", () => loadFinanceStateFromDrive().catch((e
     saveState(false);
     render();
   });
-  $("#pdf")?.addEventListener("change", () => setPdfMessage("PDF-Import bleibt lokal vorbereitet. Bitte das finale GH-Modul mit dem bestehenden PDF-Kern nutzen, sobald dieser im Zielstand vorhanden ist."));
 }
 
-function setPdfMessage(text) {
-  const msg = $("#pdfMsg");
-  if (msg) msg.textContent = text;
-}
 
 function setDriveMessage(text) {
   const msg = $("#driveMsg");

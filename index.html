@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0d10">
   <title>AT HUB · Dashboard</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="hub.css?v=1.8.5">
+  <link rel="stylesheet" href="hub.css?v=1.8.6">
 </head>
 <body>
 <div class="shell">
@@ -39,7 +39,6 @@
       </div>
     </div>
 
-<section class="panel" id="montagebibliothek" data-montage-search="quick" aria-labelledby="montage-heading"><h2 id="montage-heading">Montagewissen – Schnellsuche</h2><p>Hersteller, Modell, Artikelnummer oder Stichwort eingeben.</p><form style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input type="search" aria-label="Montagewissen suchen" placeholder="z. B. Miele Kondenswasser" style="flex:1;min-width:180px;padding:12px;border:1px solid #aaa;border-radius:8px"><button class="primary-btn" type="submit">Suchen</button></form><p role="status" aria-live="polite">Suchindex wird geladen …</p><div class="module-grid" data-results></div><p><a href="projekte-wissen.html#montagebibliothek">Gesamte Montagebibliothek öffnen ↗</a></p></section>
     <section class="daily-cockpit" aria-label="Tagescockpit">
       <div class="daily-head">
         <div>
@@ -76,11 +75,6 @@
           <div><small>Meisterschule</small><strong id="schoolDailyStatus">Lernen & Meisterbuch</strong><em id="schoolDailyDetail">Wissen öffnen ›</em></div>
         </a>
 
-        <a class="daily-card daily-info" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener noreferrer">
-          <span class="daily-icon">CAL</span>
-          <div><small>Kalender</small><strong id="calendarDailyStatus">Termine heute</strong><em id="calendarDailyDetail">Google Kalender öffnen ›</em></div>
-        </a>
-
         <a class="daily-card daily-money" href="finanzen.html">
           <span class="daily-icon">€</span>
           <div><small>Privat</small><strong>Finanzcockpit</strong><em>Finanzen öffnen ›</em></div>
@@ -98,42 +92,7 @@
     </section>
 
 
-    <section class="hub-calendar-widget" aria-label="Google Kalender">
-      <div class="hub-calendar-head">
-        <div>
-          <div class="eyebrow">KALENDER-WIDGET</div>
-          <h2>Deine Termine</h2>
-          <p>Bildliche Kalenderansicht mit Hauptkalender, Familie und Feiertagen direkt im HUB.</p>
-        </div>
-        <div class="hero-actions">
-          <a class="secondary-btn" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener noreferrer">Google Kalender öffnen ↗</a>
-          <button class="secondary-btn" id="calendarWidgetReset" type="button">Widget neu verbinden</button>
-        </div>
-      </div>
-
-      <div id="calendarWidgetSetup" class="calendar-widget-setup" hidden>
-        <strong>Kalender einmalig verbinden</strong>
-        <p>Google Kalender → Einstellungen → gewünschten Kalender → <b>Kalender integrieren</b> → Einbettungscode bzw. die URL aus <code>src="…"</code> hier einfügen.</p>
-        <div class="daily-note-row">
-          <input id="calendarEmbedInput" type="text" autocomplete="off" placeholder="https://calendar.google.com/calendar/embed?...">
-          <button id="calendarEmbedSave" type="button">Verbinden</button>
-        </div>
-        <small>Die Adresse wird ausschließlich lokal im Browser gespeichert und nicht ins öffentliche GitHub-Repository geschrieben.</small>
-      </div>
-
-      <div id="calendarWidgetFrameWrap" class="hub-calendar-frame-wrap" hidden>
-        <iframe
-          id="hubCalendarFrame"
-          class="hub-calendar-frame"
-          title="Google Kalender"
-          loading="lazy"
-          frameborder="0"
-          scrolling="no"
-          referrerpolicy="strict-origin-when-cross-origin">
-        </iframe>
-      </div>
-      <small id="calendarWidgetState" class="hub-calendar-note"></small>
-    </section>
+    <section class="panel" id="montagebibliothek" data-montage-search="quick" aria-labelledby="montage-heading"><h2 id="montage-heading">Montagewissen – Schnellsuche</h2><p>Hersteller, Modell, Artikelnummer oder Stichwort eingeben.</p><form style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input type="search" aria-label="Montagewissen suchen" placeholder="z. B. Miele Kondenswasser" style="flex:1;min-width:180px;padding:12px;border:1px solid #aaa;border-radius:8px"><button class="primary-btn" type="submit">Suchen</button></form><p role="status" aria-live="polite">Suchindex wird geladen …</p><div class="module-grid" data-results></div><p><a href="projekte-wissen.html#montagebibliothek">Gesamte Montagebibliothek öffnen ↗</a></p></section>
 
     <section class="hero">
       <div>
@@ -151,8 +110,8 @@
     <section class="kpi-grid" aria-label="Hub-Status">
       <article class="kpi"><span>Sicherheitsstatus</span><strong>privat</strong><small>Keine Rohdaten im Web-App-Code.</small></article>
       <article class="kpi"><span>Online-Datenstruktur</span><strong>steht</strong><small>Arbeitskopien bleiben privat in Drive.</small></article>
-      <article class="kpi"><span>Arbeitszeit</span><strong>v1.0.3</strong><small>Kalender mit Steuerreiter und Drive-Sync.</small></article>
-      <article class="kpi"><span>Finanzen</span><strong>v8.10 Safe</strong><small>Finales GH-Finanzmodul eingebunden.</small></article>
+      <article class="kpi"><span>Arbeitszeit</span><strong>2026 / 2027</strong><small>2027 in Google Tabellen bearbeiten und im HUB ansehen.</small></article>
+      <article class="kpi"><span>Finanzen</span><strong>Finanzcockpit</strong><small>Kontostand, Fälligkeiten und Rücklagen.</small></article>
     </section>
 
     <section class="section-title">
@@ -169,7 +128,7 @@
         <em>Drive</em>
       </a>
       <a class="module module-work" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/16vAyVqq609U_ZDETvcE8yJM5kMEWAHtp7iB2ndohd1E/edit">
-        <strong>Arbeitszeitkalender 2026</strong>
+        <strong>Arbeitszeit-Master in Google Drive</strong>
         <span>Google-native Version mit Arbeitszeit, Status, Urlaub und Meisterschule.</span>
         <em>Google Tabelle</em>
       </a>
@@ -273,10 +232,10 @@
       </article>
     </section>
 
-    <footer>AT HUB · Public Hub v1.8.5 · Übersicht schafft Klarheit.</footer>
+    <footer>AT HUB · Public Hub v1.8.6 · Übersicht schafft Klarheit.</footer>
   </main>
 </div>
-<script src="hub-sync.js?v=1.8.5"></script>
+<script src="hub-sync.js?v=1.8.6"></script>
 <script src="montage-search.js" defer></script>
 </body>
 </html>

@@ -805,3 +805,19 @@ textarea{
   .hub-calendar-head .secondary-btn{width:100%}
   .hub-calendar-frame{height:520px}
 }
+
+/* Mobile: alle Hauptbereiche sichtbar, ohne horizontal wischen zu müssen. */
+@media(max-width:720px){
+  .sidebar{padding:14px}
+  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible}
+  .nav a{min-width:0;min-height:44px;padding:7px;gap:7px}
+  .nav a span:last-child{overflow-wrap:anywhere}
+  .nav-icon{flex:0 0 30px}
+  .wt-month-nav,.wt-actions{flex-wrap:wrap}
+  .wt-month-button{min-width:0}
+}
+.wt-year-choice{display:inline-flex;gap:8px;align-items:center}
+.wt-year-choice select{padding:6px 8px;min-height:40px}
+.wt-calendar-help{margin:0 0 12px}
+
+.wt-calendar-help[hidden],.wt-quickbar[hidden]{display:none}

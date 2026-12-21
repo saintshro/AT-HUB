@@ -56,6 +56,9 @@
       if (!response.ok) return;
       const status = await response.json();
 
+      const stamp = /^\d{4}-\d{2}-\d{2}/.test(status.updated_at || "")
+        ? status.updated_at.slice(0, 10).split("-").reverse().join(".") : "";
+      const stand = stamp ? "Stand " + stamp : "Stand unbekannt";
       const bkfStatus = document.getElementById("bkfDailyStatus");
       const bkfDetail = document.getElementById("bkfDailyDetail");
       if (bkfStatus && status.bkf) {
@@ -66,17 +69,20 @@
           status.bkf.red + " ROT · " +
           status.bkf.orange + " ORANGE · " +
           status.bkf.yellow + " GELB · " +
-          status.bkf.review + " PRÜFEN ›";
+          status.bkf.review + " PRÜFEN · " + stand + " ›";
       }
 
       const schoolStatus = document.getElementById("schoolDailyStatus");
       const schoolDetail = document.getElementById("schoolDailyDetail");
-      if (schoolStatus && status.calendar) {
+      const todayBerlin = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+      const calendarCurrent = status.calendar?.date === todayBerlin;
+      if (schoolStatus && calendarCurrent) {
         schoolStatus.textContent = status.calendar.meisterschule_today
-          ? "Meisterschule heute"
-          : "Heute kein Meisterschul-Termin";
+          ? "Meisterschule heute" : "Heute kein Meisterschul-Termin";
       }
-      if (schoolDetail && status.calendar) {
+      if (schoolDetail && calendarCurrent) {
         schoolDetail.textContent = status.calendar.label + " ›";
       }
 
@@ -133,17 +139,16 @@
     if (!setup || !wrap || !frame || !input || !save || !reset) return;
 
     const key = "athub.googleCalendarEmbedUrl.v2";
-    const defaultUrl = "https://calendar.google.com/calendar/embed?ctz=Europe%2FBerlin&src=herrthiel.hro%40gmail.com&src=cdb8c99375b360422bc8a344f9bdb71446cf6476c334ffee094ffdbfc3828a7a%40group.calendar.google.com&src=de.german%23holiday%40group.v.calendar.google.com";
 
     const render = () => {
       let url = "";
-      try { url = localStorage.getItem(key) || defaultUrl; } catch (_) { url = defaultUrl; }
+      try { url = localStorage.getItem(key) || ""; } catch (_) {}
       url = normaliseCalendarEmbed(url);
       if (url) {
         frame.src = url;
         wrap.hidden = false;
         setup.hidden = true;
-        if (state) state.textContent = "Kalender-Widget verbunden · Hauptkalender + Familie + Feiertage.";
+        if (state) state.textContent = "Kalender-Widget in diesem Browser verbunden.";
       } else {
         frame.removeAttribute("src");
         wrap.hidden = true;

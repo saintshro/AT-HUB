@@ -1,86 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d10">
   <title>AT HUB · Kalender</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="hub.css?v=1.8.6">
 </head>
-
 <body>
-
-  <div class="app">
-
-    <aside class="sidebar">
-      <div class="logo">AT HUB</div>
-      <div class="motto">Übersicht schafft Klarheit.</div>
-
-      <div class="nav-title">Navigation</div>
-      <a class="nav-link" href="index.html">🏠 Dashboard</a>
-      <a class="nav-link" href="projekte.html">📁 Projekte</a>
-      <a class="nav-link" href="dokumente.html">📄 Dokumente</a>
-      <a class="nav-link active" href="kalender.html">📅 Kalender</a>
-      <a class="nav-link" href="ki.html">🤖 Siggi</a>
-      <a class="nav-link" href="einstellungen.html">⚙️ Einstellungen</a>
-    </aside>
-
-    <main class="content">
-
-      <section class="topbar">
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">AT HUB</a><div class="motto">Übersicht schafft Klarheit.</div>
+    <div class="nav-label">Navigation</div>
+    <nav class="nav">
+      <a href="index.html" data-page="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+      <a href="translogistik.html" data-page="translogistik"><span class="nav-icon">TL</span><span>Translogistik</span></a>
+      <a href="privat.html" data-page="privat" class="active"><span class="nav-icon">PR</span><span>Privat</span></a>
+      <a href="projekte-wissen.html" data-page="wissen"><span class="nav-icon">PW</span><span>Projekte & Wissen</span></a>
+      <a href="siggi.html" data-page="siggi"><span class="nav-icon">KI</span><span>Siggi KI</span></a>
+      <a href="backup-sicherheit.html" data-page="backup"><span class="nav-icon">BS</span><span>Backup & Sicherheit</span></a>
+      <a href="einstellungen-hub.html" data-page="settings"><span class="nav-icon">⚙</span><span>Einstellungen</span></a>
+    </nav>
+  </aside>
+  <main class="content">
+    <a class="back" href="privat.html">← Zurück zu Privat</a>
+    <div class="topbar">
+      <div><div class="eyebrow">AT HUB · KALENDER</div><h1>Kalender</h1>
+      <p class="lead">Private Termine und Arbeitszeit bleiben getrennt.</p></div>
+    </div>
+    <section class="module-grid" aria-label="Kalender öffnen">
+      <a class="module" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener noreferrer"><strong>Google Kalender</strong><span>Private Termine und Familienkalender öffnen ↗</span></a>
+      <a class="module" href="arbeitszeit.html"><strong>Arbeitszeitkalender</strong><span>Arbeitszeiten, Übernachtungen und Meisterschule öffnen</span></a>
+    </section>
+    <section class="hub-calendar-widget" aria-label="Google Kalender">
+      <div class="hub-calendar-head">
         <div>
-          <h1>Kalender</h1>
-          <p>Google Kalender und Arbeitszeitkalender im AT HUB.</p>
+          <div class="eyebrow">KALENDER-WIDGET</div>
+          <h2>Deine Termine</h2>
+          <p>Bildliche Kalenderansicht mit Hauptkalender, Familie und Feiertagen direkt im HUB.</p>
         </div>
-
-        <div class="top-status">
-          <div>🌤 Rostock · Wetter folgt</div>
-          <div id="topClock">--:-- Uhr</div>
+        <div class="hero-actions">
+          <a class="secondary-btn" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener noreferrer">Google Kalender öffnen ↗</a>
+          <button class="secondary-btn" id="calendarWidgetReset" type="button">Widget neu verbinden</button>
         </div>
-      </section>
+      </div>
 
-      <section class="panel">
-        <h2>Google Kalender</h2>
-        <p>Hier wird dein Google Kalender eingebettet.</p>
+      <div id="calendarWidgetSetup" class="calendar-widget-setup" hidden>
+        <strong>Kalender einmalig verbinden</strong>
+        <p>Google Kalender → Einstellungen → gewünschten Kalender → <b>Kalender integrieren</b> → Einbettungscode bzw. die URL aus <code>src="…"</code> hier einfügen.</p>
+        <div class="daily-note-row">
+          <input id="calendarEmbedInput" type="text" autocomplete="off" placeholder="https://calendar.google.com/calendar/embed?...">
+          <button id="calendarEmbedSave" type="button">Verbinden</button>
+        </div>
+        <small>Die Adresse wird ausschließlich lokal im Browser gespeichert und nicht ins öffentliche GitHub-Repository geschrieben.</small>
+      </div>
 
-      <div class="calendar-frame">
-  <iframe 
-    src="https://calendar.google.com/calendar/embed?src=herrthiel.hro%40gmail.com&ctz=Europe%2FBerlin"
-    style="border: 0;"
-    width="100%"
-    height="760"
-    frameborder="0"
-    scrolling="no">
-  </iframe>
+      <div id="calendarWidgetFrameWrap" class="hub-calendar-frame-wrap" hidden>
+        <iframe
+          id="hubCalendarFrame"
+          class="hub-calendar-frame"
+          title="Google Kalender"
+          loading="lazy"
+          frameborder="0"
+          scrolling="no"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+      </div>
+      <small role="status" id="calendarWidgetState" class="hub-calendar-note"></small>
+    </section>
+
+    <footer>AT HUB · Kalender · Übersicht schafft Klarheit.</footer>
+  </main>
 </div>
-        </div>
-      </section>
-
-      <section class="dashboard" style="margin-top: 22px;">
-        <div class="panel">
-          <h2>Arbeitszeitkalender</h2>
-          <p>Eigenes Modul für Arbeitszeit, Meisterschule, Urlaub und Summen.</p>
-          <span class="status">Separates Modul</span>
-        </div>
-
-        <div class="panel">
-          <h2>Kalender-Status</h2>
-          <ul>
-            <li>Kalenderseite erstellt</li>
-            <li>Google-Kalender-Platzhalter vorbereitet</li>
-            <li>Arbeitszeitkalender bleibt eigenes Modul</li>
-          </ul>
-        </div>
-      </section>
-
-      <footer>
-        AT HUB · Kalender · Version 2.1
-      </footer>
-
-    </main>
-
-  </div>
-
-  <script src="js/script.js"></script>
-
+<script src="hub-sync.js?v=1.8.6"></script>
 </body>
 </html>
