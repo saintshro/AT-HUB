@@ -5675,5 +5675,777 @@
       }
     ],
     "hinweis": "Gilt laut Hersteller-Downloadbereich ab Kollektion 2025."
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "X Pure Max",
+    "kategorie": "Küchen",
+    "typ": "Hersteller-Download",
+    "titel": "PUXAM PUXAMR PUXUM PUXUMR",
+    "artikelnummer": "PUXAM",
+    "stichworte": "PUXAM PUXAMR PUXUM PUXUMR Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/x-pure-max",
+    "downloads": [],
+    "hinweis": "Die BORA-Seite führt das Modell-PDF unter „Technische Dokumente“. Der Direktdownload war bei der Prüfung nicht abrufbar.",
+    "qualitaet": "Herstellerseite mit Montageunterlagen"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "X Pure (2024)",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PUXA2 PUXA2R PUXU2 PUXU2R",
+    "artikelnummer": "PUXA2",
+    "stichworte": "PUXA2 PUXA2R PUXU2 PUXU2R Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/x-pure-v24",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-xpure-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-xpure-de.pdf#page=33"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "X Pure (2020)",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PUXA PUXU",
+    "artikelnummer": "PUXA",
+    "stichworte": "PUXA PUXU Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/x-pure-v20",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-xpure_pure-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-xpure_pure-de.pdf#page=46"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Pure (2025)",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PURA2 PURA2R PURU2 PURU2R",
+    "artikelnummer": "PURA2",
+    "stichworte": "PURA2 PURA2R PURU2 PURU2R Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/pure-v25",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pure2-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pure2-de.pdf#page=36"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Pure (2019)",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PURA PURU",
+    "artikelnummer": "PURA",
+    "stichworte": "PURA PURU Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/pure-v19",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pure-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pure-de.pdf#page=32"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "M Pure (2025)",
+    "kategorie": "Küchen",
+    "typ": "Hersteller-Download",
+    "titel": "PURMA2 PURMA2R PURMU2 PURMU2R",
+    "artikelnummer": "PURMA2",
+    "stichworte": "PURMA2 PURMA2R PURMU2 PURMU2R Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/m-pure-v25",
+    "downloads": [],
+    "hinweis": "Die BORA-Seite führt das Modell-PDF unter „Technische Dokumente“. Der Direktdownload war bei der Prüfung nicht abrufbar.",
+    "qualitaet": "Herstellerseite mit Montageunterlagen"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "M Pure (2023)",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PURMA PURMU",
+    "artikelnummer": "PURMA",
+    "stichworte": "PURMA PURMU Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/m-pure-v23",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-mpure-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-mpure-de.pdf#page=34"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "S Pure (2025)",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PURSA2 PURSA2R PURSU2 PURSU2R",
+    "artikelnummer": "PURSA2",
+    "stichworte": "PURSA2 PURSA2R PURSU2 PURSU2R Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/s-pure-v25",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-spure2-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-spure2-de.pdf#page=33"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "S Pure (2021)",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PURSA PURSU",
+    "artikelnummer": "PURSA",
+    "stichworte": "PURSA PURSU Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/s-pure-v21",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-spure-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-spure-de.pdf#page=45"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Classic 2.0 – System",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "CKA2 CKA2AB CKASE2",
+    "artikelnummer": "CKA2",
+    "stichworte": "CKA2 CKASE2 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte CKA2AB",
+    "url": "https://www.bora.com/de-de/service/classic-2-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/fileadmin/downloads/204_assemblyInstructions_de_de15404.pdf#page=3"
+      },
+      {
+        "label": "Ausschnittsmaße (separates PDF)",
+        "url": "https://www.bora.com/product-documentation/cut-out-dimensions/cd-classic2-ausschnittsmasse-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Classic 1.0 – Kochfeldabzug",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "CKASE",
+    "artikelnummer": "CKASE",
+    "stichworte": "CKASE Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/classic-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-ckase-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Classic 1.0 – Hyper-Kochfeld",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "CCH1",
+    "artikelnummer": "CCH1",
+    "stichworte": "CCH1 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/classic-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-cch1-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Classic 1.0 – Flächeninduktion",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "CFI11",
+    "artikelnummer": "CFI11",
+    "stichworte": "CFI11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/classic-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-cfi11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Classic 1.0 – Gas-Kochfeld",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "CG11",
+    "artikelnummer": "CG11",
+    "stichworte": "CG11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/classic-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-cg11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Classic 1.0 – Induktionskochfeld",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "CI11",
+    "artikelnummer": "CI11",
+    "stichworte": "CI11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/classic-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-ci11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Classic 1.0 – Induktionswok",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "CIW1",
+    "artikelnummer": "CIW1",
+    "stichworte": "CIW1 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/classic-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-ciw1-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Classic 1.0 – Tepan",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "CT1",
+    "artikelnummer": "CT1",
+    "stichworte": "CT1 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/classic-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-ct1-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 3.0 – System",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PKA3 PKAS3 PKAS3AB",
+    "artikelnummer": "PKA3",
+    "stichworte": "PKA3 PKAS3 PKAS3AB Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-3-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/fileadmin/downloads/890_assemblyInstructions_de_de19625.pdf#page=3"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 2.0 – Kochfeldabzug",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PKA PKAS PKASAB",
+    "artikelnummer": "PKA",
+    "stichworte": "PKA PKAS PKASAB Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-2-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/fileadmin/downloads/81_manual_de_de10693.pdf#page=2"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 2.0 – HiLight",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PKC32 PKC3B",
+    "artikelnummer": "PKC32",
+    "stichworte": "PKC32 PKC3B Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-2-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pkc323b-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 2.0 – Hyper",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PKCH2",
+    "artikelnummer": "PKCH2",
+    "stichworte": "PKCH2 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-2-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pkch2-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 2.0 – Flächeninduktion",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PKFI11 PKFI11AB",
+    "artikelnummer": "PKFI11",
+    "stichworte": "PKFI11 PKFI11AB Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-2-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pkfi11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 2.0 – Gas",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PKG11",
+    "artikelnummer": "PKG11",
+    "stichworte": "PKG11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-2-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pkg11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 2.0 – Induktion",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PKI11",
+    "artikelnummer": "PKI11",
+    "stichworte": "PKI11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-2-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pki11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 2.0 – Wok",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PKIW1",
+    "artikelnummer": "PKIW1",
+    "stichworte": "PKIW1 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-2-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pkiw1-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 2.0 – Tepan",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PKT11",
+    "artikelnummer": "PKT11",
+    "stichworte": "PKT11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-2-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pkt11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 1.0 – Kochfeldabzug",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PL540E PLSK5E",
+    "artikelnummer": "PL540E",
+    "stichworte": "PL540E PLSK5E Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pl540e-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 1.0 – HiLight",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PC32 PC3B",
+    "artikelnummer": "PC32",
+    "stichworte": "PC32 PC3B Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pc323b-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 1.0 – Hyper",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PCH2",
+    "artikelnummer": "PCH2",
+    "stichworte": "PCH2 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pch2-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 1.0 – Flächeninduktion",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PFI11",
+    "artikelnummer": "PFI11",
+    "stichworte": "PFI11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pfi11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 1.0 – Gas",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PG11",
+    "artikelnummer": "PG11",
+    "stichworte": "PG11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pg11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 1.0 – Induktion",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PI11",
+    "artikelnummer": "PI11",
+    "stichworte": "PI11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pi11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 1.0 – Wok",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PIW1",
+    "artikelnummer": "PIW1",
+    "stichworte": "PIW1 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-piw1-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Professional 1.0 – Tepan",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "PT11",
+    "artikelnummer": "PT11",
+    "stichworte": "PT11 Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft",
+    "url": "https://www.bora.com/de-de/service/professional-1-0",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-pt11-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Basic – Flächeninduktion",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "BFIA BFIU BFIAS",
+    "artikelnummer": "BFIA",
+    "stichworte": "BFIA BFIU BFIAS Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/basic",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-bfias-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-bfias-de.pdf#page=23"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Basic – Hyper-Kochfeld",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "BHA BHU",
+    "artikelnummer": "BHA",
+    "stichworte": "BHA BHU Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/basic",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-bhas-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-bhas-de.pdf#page=26"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Basic – Induktionskochfeld",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "BIA BIU BIAS",
+    "artikelnummer": "BIA",
+    "stichworte": "BIA BIU BIAS Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/basic",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-bias-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-bias-de.pdf#page=21"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "GP4 – Umluft",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "GP4U",
+    "artikelnummer": "GP4U",
+    "stichworte": "GP4U Montage Einbau Kochfeldabzug Muldenlüfter Abluft Umluft Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/gp4",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-gp4-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-gp4-de.pdf#page=16"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "X BO – Dampfbackofen",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "XBO",
+    "artikelnummer": "XBO",
+    "stichworte": "XBO Montage Einbau Dampfbackofen",
+    "url": "https://www.bora.com/de-de/service/x-bo",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-xbo-de.pdf"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "QVac – Einbauvakuumierer",
+    "kategorie": "Küchen",
+    "typ": "Montageanleitung",
+    "titel": "QVAC",
+    "artikelnummer": "QVAC",
+    "stichworte": "QVAC Montage Einbau Vakuumierer Ausschnitt Arbeitsplatte",
+    "url": "https://www.bora.com/de-de/service/qvac",
+    "downloads": [
+      {
+        "label": "Montageanleitung (Original-PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-qvac-de.pdf"
+      },
+      {
+        "label": "Ausschnittsmaße (im PDF)",
+        "url": "https://www.bora.com/product-documentation/operating-and-installation-instructions/umim-qvac-de.pdf#page=16"
+      }
+    ],
+    "hinweis": "Vor dem Ausschnitt Typenschild, Modellgeneration und Einbauart abgleichen.",
+    "qualitaet": "A – geprüftes Hersteller-PDF"
+  },
+  {
+    "hersteller": "BORA",
+    "modell": "Classic und Basic – Planung 2015 (Archiv)",
+    "kategorie": "Küchen",
+    "typ": "Historische Planungsunterlage",
+    "titel": "Nur für Altgeräte zum Nachschlagen; Drive-Anmeldung",
+    "stichworte": "Classic Basic 2015 Abluft Umluft Planung Luftführung UUE3 Altgeräte Archiv",
+    "url": "https://drive.google.com/drive/u/0/search?q=%22BORA%20Classic%20und%20Basic%20-%20Planung%202015%20(Archiv)%22",
+    "qualitaet": "Archiv – keine aktuelle Montageanleitung"
   }
 ]
