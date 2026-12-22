@@ -17,9 +17,11 @@ test('Montageleiter is reachable within Translogistik and all four sections can 
 test('existing sections stay the single source, and mail documents remain protected', () => {
   const page = read('montageleiter.html');
   const training = read('schulungen.html');
-  const refs = [...page.matchAll(/href="schulungen\.html#([^"]+)"/g)].map(m=>m[1]);
+  const refs = [...page.matchAll(/href="https:\/\/at-hub-unterweisungen\.[^/]+\/\?d=([^"]+)"/g)].map(m=>m[1]);
   assert.equal(refs.length,7);
   for(const id of refs) assert.ok(training.includes('id="'+id+'"'),id);
+  assert.doesNotMatch(training,/drive\.google\.com/);
+  for(const id of refs.filter(id=>id!=='polster-aufmass')) assert.ok(training.includes('?d='+id),id);
   assert.match(page,/projekte-wissen\.html#montagebibliothek/);
   assert.match(page,/drive\.google\.com\/drive\/u\/0\/search\?q=Montageleiter/);
   assert.doesNotMatch(page,/drive\.google\.com\/(?:file\/d|drive\/folders)\//);
