@@ -25,5 +25,7 @@ test('existing sections stay the single source, and mail documents remain protec
   assert.match(page,/projekte-wissen\.html#montagebibliothek/);
   assert.match(page,/drive\.google\.com\/drive\/u\/0\/search\?q=Montageleiter/);
   assert.doesNotMatch(page,/drive\.google\.com\/(?:file\/d|drive\/folders)\//);
-  assert.match(page,/Noch keine Dienstanweisung hinterlegt/);
+  const instructions = page.split('id="dienstanweisungen"')[1].split('</section>')[0];
+  assert.match(instructions,/href="https:\/\/at-hub-unterweisungen\.[^/]+\/dienstanweisungen\/">Dienstanweisungen öffnen/);
+  assert.doesNotMatch(instructions,/\.docx?|\.pdf|drive\.google\.com|libfile_/i);
 });
