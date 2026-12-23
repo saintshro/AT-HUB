@@ -11,14 +11,14 @@ test('Alle aktiven HUB-Seiten laden die gemeinsame mobile Navigation, ohne alte 
   for(const page of pages){
     const src=read(page);
     assert.ok(script.includes("'" + page + "'"),page+' mobile category');
-    assert.match(src,/href="css\/mobile-hub\.css\?v=1" media="screen"/,page);
+    assert.match(src,/href="css\/mobile-hub\.css\?v=2" media="screen"/,page);
     assert.match(src,/src="js\/mobile-hub\.js\?v=1" defer/,page);
     assert.match(src,/<main\b/,page);
     if(src.includes('class="shell"')) assert.match(src,/class="sidebar"/,page);
   }
   assert.match(read('css/mobile-hub.css'),/@media screen and \(max-width:720px\)/);
-  assert.match(read('sw.js'),/athub-shell-v1-8-30-mobile-hub/);
-  assert.match(read('sw.js'),/css\/mobile-hub\.css\?v=1/);
+  assert.match(read('sw.js'),/athub-shell-v1-8-31-desktop-light/);
+  assert.match(read('sw.js'),/css\/mobile-hub\.css\?v=2/);
   assert.match(read('sw.js'),/js\/mobile-hub\.js\?v=1/);
 });
 
@@ -26,4 +26,10 @@ test('Neues Handy-Menü enthält keine privaten Endpunkte oder Netzwerk-Abfragen
   const js=read('js/mobile-hub.js');
   assert.doesNotMatch(js,/https?:\/\/(?!www\.w3\.org\/2000\/svg)/);
   assert.doesNotMatch(js,/\b(fetch|localStorage|sessionStorage|innerHTML|postMessage)\b/);
+});
+
+test('Dashboard lädt die helle Desktop-Variante nur auf dem Bildschirm', () => {
+  assert.match(read('index.html'),/href="css\/mobile-hub\.css\?v=2" media="screen"/);
+  assert.match(read('css/mobile-hub.css'),/@media screen and \(min-width:721px\)/);
+  assert.match(read('index.html'),/class="sidebar"/);
 });

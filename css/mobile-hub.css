@@ -131,3 +131,144 @@
   :is(.hub-mobile-page,.hub-dashboard) :is(.md-pagebar,.md-brand,.md-nav){display:none!important}
   .hub-mobile-page main{padding-bottom:0}
 }
+
+/* Desktop: gleiche Farbwelt, mit eigener Seitenleiste und breiten Arbeitsflächen. */
+@media screen and (min-width:721px){
+  body{
+    --desk-canvas:#f4f5f8;
+    --desk-text:#202127;
+    --desk-muted:#535b69;
+    --desk-line:#dfe2e9;
+    --desk-red:#a42033;
+    --desk-red-hover:#861a2a;
+    --bg:var(--desk-canvas);
+    --surface:#fff;
+    --surface-2:#f8f8fb;
+    --panel:#fff;
+    --panel-soft:#f8f8fb;
+    --ink:var(--desk-text);
+    --text:var(--desk-text);
+    --muted:var(--desk-muted);
+    --line:var(--desk-line);
+    --brand-2:var(--desk-red);
+    --brand:var(--desk-red);
+    --red:var(--desk-red);
+    --shadow:0 2px 6px rgba(32,33,39,.045);
+    margin:0;
+    background:var(--desk-canvas);
+    color:var(--desk-text);
+    color-scheme:light;
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+
+  .shell>.sidebar{background:#18191e;border-right:1px solid #252631;color:#fff;height:100dvh;overflow-y:auto}
+  .shell>.sidebar .brand{font-size:27px;line-height:1.2;letter-spacing:-.025em;padding-left:13px;border-left:5px solid #d62e47}
+  .shell>.sidebar .motto{color:#c3c6d0;margin-top:8px;font-size:.87rem}
+  .shell>.sidebar .nav-label{color:#a7acb9}
+  .shell>.sidebar .nav a{border-radius:11px;color:#e5e6ed;font-size:.91rem}
+  .shell>.sidebar .nav a:is(:hover,.active){background:#432630;border-color:#764050;color:white}
+  .shell>.sidebar .nav-icon{color:#f3e7ea;background:#33343d}
+  .shell>.sidebar .nav a.active .nav-icon{color:#fff;background:#a42033}
+
+  .shell>.content{min-width:0;padding:clamp(20px,2.4vw,36px)}
+  .shell>.content .topbar{
+    padding:clamp(18px,2.2vw,29px);border:1px solid var(--desk-line);border-radius:20px;
+    background:linear-gradient(112deg,#fff 75%,#fff5f7);color:var(--desk-text);box-shadow:var(--shadow);
+  }
+  .shell>.content .topbar h1{font-size:clamp(2rem,3.8vw,3rem);line-height:1.12;letter-spacing:-.035em;margin-top:4px;overflow-wrap:anywhere}
+  .shell>.content h2{letter-spacing:-.02em}
+  .shell>.content .eyebrow{color:var(--desk-red)}
+  .shell>.content .status-stack{justify-content:flex-end}
+  .shell>.content .badge{
+    width:fit-content;max-width:100%;border-radius:999px;white-space:normal;
+    color:#434b5b;background:#f1f3f7;border-color:#dfe3eb;
+  }
+  .shell>.content .badge:is(.safe,.ok){color:#175335;background:#e1f3eb;border-color:#bfded0}
+  .shell>.content .badge.lock{color:#862438;background:#fce9ed;border-color:#efc6ce}
+  .shell>.content .badge.sync{color:#2c4774;background:#eaf0ff;border-color:#cddbf1}
+  .shell>.content .badge.open{color:#6e470e;background:#fff0d9;border-color:#ead6b6}
+
+  :is(.shell>.content,body.hub-mobile-template>main) :is(.hero,.panel,.module,.kpi,.data-item,.wt-panel,.wt-syncbar,.wt-toolbar,.wt-focusbar,
+    .daily-cockpit,.bkf-hero,.bkf-status,.bkf-action-card,.hub-calendar-widget,.calendar-modal-card){
+    background:#fff;border-radius:17px;min-width:0;color:var(--desk-text);box-shadow:var(--shadow);
+  }
+  .hub-dashboard .content .daily-card{background:#fff;border-radius:13px;min-width:0}
+  .hub-dashboard .content .daily-cockpit{background:#fafbfc}
+  .hub-dashboard .content .daily-icon{background:#fce9ed;color:#9d2234}
+  .hub-dashboard .content .daily-info .daily-icon{background:#eaf0ff;color:#34457b}
+  .hub-dashboard .content .daily-amber .daily-icon{background:#fff0d9;color:#805517}
+  .hub-dashboard .content :is(.daily-work,.daily-money) .daily-icon{background:#e1f3eb;color:#27634c}
+  .hub-dashboard .content .daily-purple .daily-icon{background:#f0eaf9;color:#5d407b}
+  .shell>.content :is(.daily-card,.module,.bkf-status,.bkf-action-card):hover{background:#fff8fa;transform:none}
+  .shell>.content .module:hover{border-color:#e4b7c0}
+  .shell>.content .module em{color:var(--desk-red)}
+  .shell>.content :is(.check-list div,.wt-subsection,.wt-focusbar,.wt-quickbar){background:#f8f9fb;border-color:var(--desk-line)}
+  .shell>.content .bkf-icon{background:#eaf0ff;color:#34457b;border-color:#d6e0f6}
+  .shell>.content .bkf-red .bkf-dot{background:#d62846}
+  .shell>.content .bkf-orange .bkf-dot{background:#bf5d00}
+  .shell>.content .bkf-yellow .bkf-dot{background:#a87900}
+  .shell>.content .bkf-review .bkf-dot{background:#385fa3}
+  .shell>.content .calendar-widget-setup{background:#f1f5ff;border-color:#d6e0f6}
+
+  .shell>.content :is(.primary-btn,.wt-primary-btn,.secondary-btn,.danger-btn,button){border-radius:10px}
+  .shell>.content :is(.primary-btn,.wt-primary-btn){background:var(--desk-red);color:#fff;border-color:var(--desk-red)}
+  .shell>.content :is(.primary-btn,.wt-primary-btn):hover{background:var(--desk-red-hover);border-color:var(--desk-red-hover);filter:none}
+  .shell>.content :is(.secondary-btn, button:not(.primary-btn,.wt-primary-btn,.danger-btn)){
+    background:#fff;color:var(--desk-text);border-color:#d4d8e1;
+  }
+  .shell>.content :is(.secondary-btn, button:not(.primary-btn,.wt-primary-btn,.danger-btn)):hover{
+    background:#fff4f6;border-color:#ddacb7;color:#862438;
+  }
+  .shell>.content .danger-btn{background:#fce9ed;color:#862438;border-color:#efc6ce}
+  .shell>.content :is(input,textarea,select){background:#fff;color:var(--desk-text);border-color:#cfd4de}
+  .shell>.content :is(input,textarea)::placeholder{color:#636b79}
+  .shell>.content label{color:var(--desk-text)}
+  .shell>.content :is(.wt-agenda-date,.wt-month-button){color:var(--desk-text)}
+  .shell>.content .wt-agenda-status{color:#285d4a}
+  .shell>.content .wt-weekdays{color:#515b6a}
+  .shell>.content .personal-table-scroll :is(th,td){border-color:var(--desk-line);color:#333d4d}
+  .shell>.content :is(.personal-table-scroll,.wt-year-table-wrap){max-width:100%}
+  .shell>.content footer{color:#596273}
+  body .calendar-modal-card{
+    background:#fff;color:var(--desk-text);border-color:var(--desk-line);border-radius:17px;
+  }
+  .calendar-modal-card :is(input,textarea,select){background:#fff;color:var(--desk-text);border-color:#cfd4de}
+  .calendar-modal-card label{color:var(--desk-text)}
+  .calendar-modal-card .secondary-btn,.calendar-modal-card .wt-quickbar button{
+    background:#fff;color:var(--desk-text);border-color:#d4d8e1;
+  }
+  .calendar-modal-card :is(.primary-btn,.wt-primary-btn){background:var(--desk-red);color:#fff;border-color:var(--desk-red)}
+  .calendar-modal-card .danger-btn{background:#fce9ed;color:#862438;border-color:#efc6ce}
+  .calendar-modal-card :is(.wt-subsection,.wt-quickbar){background:#f8f9fb;border-color:var(--desk-line)}
+
+  body :is(main,.calendar-modal) :is(a,button,input,textarea,select,summary):focus-visible{
+    outline:2px solid #a42033;outline-offset:3px;
+  }
+  .shell>.sidebar .nav a:focus-visible{outline:2px solid #ffacbb;outline-offset:2px}
+
+  /* Eigenständige Werkzeuge behalten ihre bedienbaren Originalansichten. */
+  .hub-mobile-finance>header,.hub-mobile-provision>header{
+    background:#18191e;color:#fff;border-bottom:3px solid #a42033;
+  }
+  .hub-mobile-finance>main{width:min(1380px,100%);margin-inline:auto;padding:28px}
+  .hub-mobile-finance .heroCard{
+    background:linear-gradient(115deg,#fff 75%,#fff5f7);color:var(--desk-text);border:1px solid var(--desk-line);
+  }
+  .hub-mobile-finance :is(.tab.active,.btn:not(.secondary)){
+    background:var(--desk-red);border-color:var(--desk-red);color:#fff;
+  }
+  .hub-mobile-finance :is(.card,.cards article,.panel,.heroCard),.hub-mobile-provision main section{
+    border-radius:17px;box-shadow:var(--shadow);
+  }
+  .hub-mobile-provision main section{border:1px solid var(--desk-line)}
+  .hub-mobile-provision button.primary{background:var(--desk-red);color:#fff}
+  .hub-mobile-template main .actions{
+    border:1px solid var(--desk-line);border-radius:17px;background:#fff;padding:16px;margin-bottom:16px;
+  }
+  .hub-mobile-template main :is(td,th){border-color:#cfd4de}
+}
+@media screen and (min-width:721px) and (max-width:900px){
+  .shell>.sidebar{height:auto;overflow:visible}
+  .shell>.sidebar .nav{row-gap:6px;flex-wrap:wrap;overflow:visible}
+  .shell>.content .status-stack{justify-content:flex-start}
+}
