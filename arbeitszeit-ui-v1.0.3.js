@@ -108,104 +108,126 @@
     ["wtStatus", "wtWorkplace"].forEach((id) => $(id)?.addEventListener("change", applyPresenceDefaults));
   }
 
-  function daySummary(button) {
-    const date = button.dataset.date || "";
-    const status = button.dataset.status || button.querySelector(".wt-status")?.textContent?.trim() || "";
-    const title = button.querySelector("strong")?.textContent?.trim() || button.getAttribute("aria-label") || date;
-    const detail = button.querySelector("small")?.textContent?.trim() || "";
-    const number = date.slice(-2).replace(/^0/, "") || title.match(/\d+/)?.[0] || "";
-    return { date, status, title, detail, number };
+  const dayFmt = new Intl.DateTimeFormat("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+
+  function elements(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
   }
 
-  function updateAgenda() {
-    const calendar = $("wtCalendar");
-    const agenda = $("wtAgenda");
-    if (!calendar || !agenda) return;
-    const days = [...calendar.querySelectorAll(".wt-day[data-date]")].map(daySummary).filter((day) => day.date);
-    const filled = days.filter((day) => day.status || day.detail || !/nicht/i.test(day.title));
-    const rows = (filled.length ? filled : days).map((day) => `
-      <button type="button" class="wt-agenda-row" data-date="${day.date}">
-        <span class="wt-agenda-date">${day.number}</span>
-        <span><strong>${day.title}</strong><small>${day.detail || "Noch kein Eintrag"}</small></span>
-        <span class="wt-agenda-status">${day.status || "–"}</span>
-      </button>
-    `).join("");
-    agenda.innerHTML = rows || "<p class=\"subtle\">Fuer diesen Monat sind noch keine Tage vorhanden.</p>";
-    agenda.querySelectorAll("[data-date]").forEach((row) => {
-      row.addEventListener("click", () => {
-        calendar.querySelector(`.wt-day[data-date="${row.dataset.date}"]`)?.click();
+  let returnDate = "";
+  function openDay(date) {
+    const trigger = $("wtCalendar")?.querySelector(`button[data-date="${date}"]`);
+    if (!trigger) return;
+    returnDate = date;
+    trigger.click();
+  }
+
+  function renderMonth({ year, rows }) {
+    const body = $("wtMonthRows");
+    if (!body) return;
+    const hint = $("wtListHint");
+    if (hint) hint.textContent = year === 2027
+      ? "2027 ansehen: Tippe auf das Datum für die Details. Änderungen erfolgen wie bisher in der Google-Tabelle."
+      : "Tippe auf das Datum, um einen Tag zu bearbeiten. Auch freie und noch leere Tage sind sichtbar.";
+    const frag = document.createDocumentFragment();
+    for (const day of rows) {
+      const row = elements("tr");
+      row.setAttribute("role", "row");
+      row.dataset.date = day.date;
+      if (day.date === new Date().toLocaleDateString("sv-SE")) row.classList.add("wt-list-today");
+      const dateTitle = dayFmt.format(new Date(day.date + "T12:00:00"));
+      const th = elements("th", "", "wt-cell-date");
+      th.setAttribute("scope", "row");
+      th.setAttribute("role", "rowheader");
+      const date = elements("button", dateTitle, "wt-list-date");
+      date.type = "button";
+      date.setAttribute("aria-haspopup", "dialog");
+      date.setAttribute("aria-label", `${dateTitle} ${year === 2027 ? "ansehen" : "bearbeiten"}`);
+      date.addEventListener("click", () => openDay(day.date));
+      th.append(date);
+      row.append(th);
+      const add = (label, value, cls) => {
+        const td = elements("td", "", cls);
+        td.setAttribute("role", "cell");
+        if (!value) td.classList.add("wt-cell-empty");
+        const title = elements("span", label, "wt-cell-label");
+        title.setAttribute("aria-hidden", "true");
+        const content = elements("span", String(value || "–"), "wt-cell-value");
+        td.append(title, content);
+        row.append(td);
+        return content;
+      };
+      const status = add("Status", day.statusText || day.status, "wt-cell-status");
+      if (day.status) status.classList.add("wt-list-status");
+      if (["A","E","U","F","FT","K"].includes(day.status)) status.dataset.status = day.status;
+      add("Aufgabe / Ort", day.task, "wt-cell-task");
+      add("Box", day.box, "wt-cell-box");
+      add("Beschreibung", day.description, "wt-cell-desc");
+      add("Kommt", day.start, "wt-cell-start wt-cell-time");
+      add("Geht", day.end, "wt-cell-end wt-cell-time");
+      const showPause = day.pause !== "" && (day.start || day.end || Number(day.pause) > 0);
+      add("Pause", showPause ? `${day.pause} min` : "", "wt-cell-pause wt-cell-time");
+      add("Übernachtung", day.overnight ? (day.overnightPlace || "Ja") : "", "wt-cell-night");
+      const school = day.schoolStart && day.schoolEnd ? `${day.schoolStart}–${day.schoolEnd}`
+        : day.schoolStart || day.schoolEnd || (day.training ? "Ja" : "");
+      add("Meisterschule", school, "wt-cell-school");
+      row.addEventListener("click", event => {
+        if (!event.target.closest("button")) openDay(day.date);
       });
-    });
-  }
-
-  function ensureMonthTools() {
-    const toolbar = document.querySelector(".wt-toolbar");
-    if (!toolbar || $("wtFocusbar")) return;
-    const focusbar = document.createElement("section");
-    focusbar.id = "wtFocusbar";
-    focusbar.className = "wt-focusbar";
-    focusbar.innerHTML = `
-      <div>
-        <strong>Monatsliste</strong>
-        <span class="subtle">Schneller lesen, schneller erfassen, gleiche Datenbasis.</span>
-      </div>
-      <button type="button" class="secondary-btn" id="wtOpenToday">Heute öffnen</button>
-    `;
-    toolbar.after(focusbar);
-    $("wtOpenToday")?.addEventListener("click", () => {
-      const now = new Date();
-      const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-      $("wtTodayBtn")?.click();
-      $("wtCalendar")?.querySelector(`.wt-day[data-date="${today}"]`)?.click();
-    });
-
-    const panel = document.querySelector(".wt-panel");
-    if (panel && !$("wtAgenda")) {
-      const agendaWrap = document.createElement("section");
-      agendaWrap.className = "wt-panel wt-agenda-panel";
-      agendaWrap.innerHTML = `
-        <div class="section-title"><div><h2>Monatsliste</h2><p>Alle gepflegten Tage auf einen Blick.</p></div></div>
-        <div class="wt-agenda" id="wtAgenda"></div>
-      `;
-      panel.after(agendaWrap);
+      frag.append(row);
+    }
+    body.replaceChildren(frag);
+    if ($("wtGridFold")) {
+      if (!$("wtGridFold").dataset.ready) $("wtGridFold").open = false;
+      $("wtGridFold").dataset.ready = "1";
     }
   }
 
-  function addStyles() {
-    if ($("wtUi103Styles")) return;
-    const style = document.createElement("style");
-    style.id = "wtUi103Styles";
-    style.textContent = `
-      .wt-focusbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:14px 16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.04)}
-      .wt-focusbar strong{display:block;margin-bottom:3px}
-      .wt-agenda-panel{margin-top:16px}
-      .wt-agenda{display:grid;gap:8px}
-      .wt-agenda-row{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.035);color:inherit;text-align:left;cursor:pointer}
-      .wt-agenda-row:hover{border-color:rgba(94,234,212,.32);background:rgba(94,234,212,.07)}
-      .wt-agenda-date{display:grid;place-items:center;min-height:36px;border-radius:8px;background:rgba(255,255,255,.07);font-weight:800}
-      .wt-agenda-row small{display:block;color:var(--muted,#9ca3af);font-size:13px;margin-top:2px}
-      .wt-agenda-status{font-weight:800;color:#8ee7cf}
-      .wt-quickbar{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:10px;background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.18)}
-      .wt-quickbar button{border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.06);color:inherit;padding:9px 11px;font-weight:700;cursor:pointer}
-      .wt-quickbar button:hover{border-color:rgba(94,234,212,.42);background:rgba(94,234,212,.12)}
-      @media (max-width:720px){
-        .wt-focusbar{align-items:flex-start;flex-direction:column}
-        .wt-agenda-row{grid-template-columns:38px 1fr;align-items:flex-start}
-        .wt-agenda-status{grid-column:2}
-      }
-    `;
-    document.head.appendChild(style);
+  function showRelevantFields() {
+    const workplace = $("wtWorkplace")?.value;
+    const external = workplace === "Extern" || $("wtStatus")?.value === "E";
+    $("wtBoxWrap").hidden = workplace !== "Box" && !$("wtBox")?.value;
+    $("wtExternalWrap").hidden = !external && !$("wtExternalLocation")?.value;
+  }
+
+  function updateFormState(modal) {
+    if (modal.hidden) {
+      if (returnDate) $("wtMonthRows")?.querySelector(`tr[data-date="${returnDate}"] button`)?.focus({ preventScroll: true });
+      returnDate = "";
+      return;
+    }
+    const readOnly = !$("wtDate").value.startsWith("2026-");
+    showRelevantFields();
+    if ($("wtModalTitle")) $("wtModalTitle").textContent = readOnly ? "Tagesblatt ansehen" : "Tagesblatt bearbeiten";
+    if ($("wtExtraFold")) $("wtExtraFold").open = !!($("wtOvernight")?.checked || $("wtSchoolStart")?.value || $("wtSchoolEnd")?.value);
+    if ($("wtTaxFold")) $("wtTaxFold").open = false;
+    $("wtCloseBtn")?.focus({ preventScroll: true });
   }
 
   function init() {
-    addStyles();
-    ensureMonthTools();
     ensureQuickbar();
-    updateAgenda();
-    const calendar = $("wtCalendar");
-    if (calendar) new MutationObserver(updateAgenda).observe(calendar, { childList: true, subtree: true, attributes: true });
+    ["wtStatus","wtWorkplace"].forEach(id => $(id)?.addEventListener("change", showRelevantFields));
+    $("wtCalendar")?.addEventListener("athub:worktime-month", event => renderMonth(event.detail));
+    $("wtTodayBtn")?.addEventListener("click", () => {
+      const today = new Date().toLocaleDateString("sv-SE");
+      document.querySelector('[data-wt-panel="calendar"]')?.click();
+      openDay(today);
+    });
     const modal = $("wtModal");
-    if (modal) new MutationObserver(ensureQuickbar).observe(modal, { attributes: true, attributeFilter: ["hidden"] });
+    if (modal) {
+      new MutationObserver(() => updateFormState(modal)).observe(modal, { attributes: true, attributeFilter: ["hidden"] });
+      modal.addEventListener("keydown", event => {
+        if (event.key === "Escape") $("wtCloseBtn")?.click();
+      });
+      // Browser-Validierung soll auch Felder innerhalb geschlossener Details erreichbar halten.
+      $("wtForm")?.addEventListener("invalid", event => {
+        const fold = event.target.closest("details");
+        if (fold) fold.open = true;
+      }, true);
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

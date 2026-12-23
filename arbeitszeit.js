@@ -133,6 +133,7 @@
     const last = new Date(year, month + 1, 0);
     const pad = (first.getDay() + 6) % 7;
     const cells = [];
+    const tableRows = [];
     for (let i = 0; i < pad; i += 1) cells.push("<span></span>");
     for (let day = 1; day <= last.getDate(); day += 1) {
       const date = new Date(year, month, day);
@@ -140,6 +141,15 @@
       const entry = entries[key] || {};
       const statusText = statusLabel(entry.status);
       const title = displayTitle(entry, statusText);
+      // Anzeigeprojekt statt zweiter Speicherung. Der Editor bleibt die einzige Schreibstelle.
+      tableRows.push({
+        date: key, status: entry.status || "", statusText,
+        task: [entry.task, entry.workplace, entry.externalLocation].filter(Boolean).filter((value, index, list) => list.indexOf(value) === index).join(" · "),
+        box: entry.box || "", description: entry.description || "",
+        start: entry.start || "", end: entry.end || "", pause: entry.pause ?? "",
+        overnight: !!entry.overnight, overnightPlace: entry.overnightPlace || entry.ort || "",
+        schoolStart: entry.schoolStart || "", schoolEnd: entry.schoolEnd || "", training: !!entry.training
+      });
       const detail = [entry.start && entry.end ? `${entry.start}-${entry.end}` : "", entry.box ? `Box ${entry.box}` : "", entry.externalLocation || ""].filter(Boolean).join(" · ");
       cells.push(`<button type="button" class="wt-day" data-date="${key}">
         <strong>${day}</strong>
@@ -155,6 +165,7 @@
     renderKpis();
     renderTax();
     renderYear();
+    calendar.dispatchEvent(new CustomEvent("athub:worktime-month", { detail: { year, rows: tableRows } }));
   }
 
   function renderKpis() {
@@ -1155,7 +1166,7 @@
     const calendarPanel = document.querySelector(".wt-panel");
     const tabs = document.createElement("section");
     tabs.className = "section-tabs wt-span2";
-    tabs.innerHTML = `<button type="button" class="active" data-wt-panel="calendar">Kalender</button><button type="button" data-wt-panel="tax">Steuerreiter</button><button type="button" data-wt-panel="year">Jahresübersicht</button>`;
+    tabs.innerHTML = `<button type="button" class="active" data-wt-panel="calendar">Monatsliste</button><button type="button" data-wt-panel="tax">Steuerreiter</button><button type="button" data-wt-panel="year">Jahresübersicht</button>`;
     calendarPanel?.before(tabs);
     const tax = document.createElement("section");
     tax.id = "wtTaxPanel";

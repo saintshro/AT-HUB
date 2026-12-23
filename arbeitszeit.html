@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/mobile-dashboard.css?v=1" media="screen">
 <link rel="stylesheet" href="css/mobile-hub.css?v=2" media="screen">
 <script src="js/mobile-hub.js?v=1" defer></script>
+<link rel="stylesheet" href="css/worktime-list.css?v=1" media="screen">
 </head>
 <body>
 <div class="shell">
@@ -32,16 +33,14 @@
       <div>
         <div class="eyebrow">AT HUB · ARBEITSZEIT</div>
         <h1>Arbeitszeitkalender</h1>
-        <p class="lead">Arbeitszeit, Box, Büro, externe Einsätze, Meisterschule und Übernachtungen – mit Monatsliste und Schnellregeln für wiederkehrende Tage.</p>
+        <p class="lead">Eine Zeile pro Tag. Datum antippen, Zeiten eintragen, speichern.</p>
       </div>
       <div class="badge">Arbeitszeit v1.0.13 · 2026 und 2027</div>
     </div>
 
-    <section class="wt-syncbar" aria-label="Synchronisierung">
-      <div>
-        <strong>☁️ <span data-athub-sync-status>Drive nicht verbunden</span></strong>
-        <div class="subtle">Letzter Sync: <span data-athub-last-sync>–</span> · Die Anmeldung liest die Mastertabelle. Für Änderungen in 2027 bitte Google Tabellen öffnen.</div>
-      </div>
+    <details class="wt-syncbar wt-sync-fold" aria-label="Synchronisierung">
+      <summary><strong>Google Drive</strong><span class="subtle" data-athub-sync-status>Drive nicht verbunden</span></summary>
+      <p class="subtle">Letzter Sync: <span data-athub-last-sync>–</span> · Die Anmeldung liest die Mastertabelle. Für Änderungen in 2027 bitte Google Tabellen öffnen.</p>
       <div class="wt-actions">
         <button class="secondary-btn" id="wtConnectBtn" type="button">Mit Google Drive verbinden</button>
         <button class="secondary-btn" id="wtSyncBtn" type="button">Masterdaten neu laden</button>
@@ -49,7 +48,7 @@
         <button class="secondary-btn" id="wtImportMasterBtn" type="button">Kalender-Master wiederherstellen</button>
         <button class="secondary-btn" id="wtRecoveryBtn" type="button">Drive-Versionen prüfen</button>
       </div>
-    </section>
+    </details>
 
     <section class="wt-toolbar">
       <div class="wt-month-nav">
@@ -61,7 +60,7 @@
         <label class="wt-year-choice">Jahr <select id="wtYearSelect">
           <option value="2026">2026</option><option value="2027">2027</option>
         </select></label>
-        <button type="button" class="secondary-btn" id="wtTodayBtn">Heute</button>
+        <button type="button" class="secondary-btn" id="wtTodayBtn">Heute öffnen</button>
         <button type="button" class="secondary-btn" id="wtYearBtn">Jahresübersicht</button>
       </div>
     </section>
@@ -73,12 +72,38 @@
 
     <section class="wt-kpis" id="wtKpis" aria-label="Monatsauswertung"></section>
 
-    <section class="wt-panel">
+    <section class="wt-panel wt-month-list">
+      <div class="wt-list-head">
+        <h2>Monatsliste</h2>
+        <p class="subtle" id="wtListHint">Klicke auf das Datum, um einen Tag zu bearbeiten. Auch freie und noch leere Tage sind sichtbar.</p>
+      </div>
+      <div class="wt-list-scroll">
+        <table class="wt-list-table" aria-label="Arbeitszeit je Tag" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Datum</th>
+              <th scope="col" role="columnheader">Status</th>
+              <th scope="col" role="columnheader">Aufgabe / Ort</th>
+              <th scope="col" role="columnheader">Box</th>
+              <th scope="col" role="columnheader">Beschreibung</th>
+              <th scope="col" role="columnheader">Kommt</th>
+              <th scope="col" role="columnheader">Geht</th>
+              <th scope="col" role="columnheader">Pause</th>
+              <th scope="col" role="columnheader">Übernachtung</th>
+              <th scope="col" role="columnheader">Meisterschule</th>
+            </tr>
+          </thead>
+          <tbody id="wtMonthRows" role="rowgroup"></tbody>
+        </table>
+      </div>
+      <details class="wt-grid-fold" id="wtGridFold" open>
+        <summary>Kalenderansicht</summary>
       <div class="wt-weekdays" aria-hidden="true">
         <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
       </div>
       <div class="wt-calendar" id="wtCalendar"></div>
-      <p class="subtle wt-note">A = Arbeitstag · E = extern oder Meisterschule. Die Auswertungen beziehen sich auf das gewählte Jahr.</p>
+      </details>
+      <p class="subtle wt-note">A = anwesend · E = extern · U = Urlaub · F = frei · FT = Feiertag · K = krank.</p>
     </section>
 
     <section class="wt-panel wt-year-panel" id="wtYearPanel" hidden>
@@ -94,7 +119,7 @@
   <div class="calendar-modal-card wt-modal-card" role="dialog" aria-modal="true" aria-labelledby="wtModalTitle">
     <div class="wt-modal-head">
       <div><div class="eyebrow">TAGESEINTRAG</div><h2 id="wtModalTitle">Arbeitszeit bearbeiten</h2><div class="subtle" id="wtDateText"></div></div>
-      <button type="button" class="secondary-btn" id="wtCloseBtn">✕</button>
+      <button type="button" class="secondary-btn" id="wtCloseBtn" aria-label="Tagesblatt schließen">✕</button>
     </div>
 
     <form id="wtForm" class="wt-form">
@@ -120,21 +145,13 @@
         </select>
       </label>
 
-      <label id="wtBoxWrap">Box
-        <input id="wtBox" inputmode="numeric" placeholder="z. B. 658">
-      </label>
-
-      <label id="wtExternalWrap">Externer Ort / Anlass
-        <input id="wtExternalLocation" placeholder="z. B. Bochum, Betriebsrat, Termin">
-      </label>
-
       <label>Kommt
         <input id="wtStart" type="time">
       </label>
       <label>Geht
         <input id="wtEnd" type="time">
       </label>
-      <label>Pause in Minuten
+      <label>Pause (Min.)
         <input id="wtPause" type="number" min="0" max="600" step="5" inputmode="numeric" value="0">
       </label>
 
@@ -145,10 +162,17 @@
         <input id="wtDescription" placeholder="z. B. AzubiTag, Betriebsrat, Freisprechung">
       </label>
 
-      <div class="wt-span2 wt-subsection">
-        <strong>🎓 Meisterschule / Weiterbildung</strong>
-        <div class="subtle">Kann zusätzlich zu einem normalen Arbeitstag erfasst werden.</div>
-      </div>
+      <label id="wtBoxWrap">Box
+        <input id="wtBox" inputmode="numeric" placeholder="z. B. 658">
+      </label>
+
+      <label id="wtExternalWrap">Externer Ort / Anlass
+        <input id="wtExternalLocation" placeholder="z. B. Bochum, Betriebsrat, Termin">
+      </label>
+
+      <details class="wt-fold wt-span2" id="wtExtraFold">
+        <summary>Übernachtung &amp; Meisterschule</summary>
+        <div class="wt-fields">
       <label>Beginn Meisterschule
         <input id="wtSchoolStart" type="time">
       </label>
@@ -158,10 +182,15 @@
 
       <label class="wt-check wt-span2"><input id="wtOvernight" type="checkbox"> 🛏 Übernachtung</label>
 
-      <div class="wt-span2 wt-subsection">
-        <strong>Steuerdaten – vorbereitet</strong>
-        <div class="subtle">Diese Felder werden später vom Steuermodul automatisch ausgewertet.</div>
-      </div>
+      <label>Übernachtungsort
+        <input id="wtOvernightPlace" placeholder="z. B. Berlin, Gargnano">
+      </label>
+        </div>
+      </details>
+
+      <details class="wt-fold wt-span2" id="wtTaxFold">
+        <summary>Steuerdetails &amp; Fahrten</summary>
+        <div class="wt-fields">
       <label class="wt-check"><input id="wtBusinessTrip" type="checkbox"> Dienstreise / Auswärtstätigkeit</label>
       <label class="wt-check"><input id="wtTraining" type="checkbox"> Fortbildung / Meisterschule</label>
       <label class="wt-check"><input id="wtCompanyVehicle" type="checkbox"> Dienstfahrzeug</label>
@@ -176,12 +205,12 @@
       <label>Dienstliche Kilometer
         <input id="wtBusinessKm" type="number" min="0" step="0.1" inputmode="decimal">
       </label>
-      <label>Übernachtungsort
-        <input id="wtOvernightPlace" placeholder="z. B. Berlin, Gargnano">
-      </label>
       <label class="wt-span2">Route
         <input id="wtTravelRoute" placeholder="z. B. Wohnort-Schönefeld-Wohnort">
       </label>
+
+        </div>
+      </details>
 
       <div class="wt-form-actions wt-span2">
         <button type="button" class="danger-btn" id="wtClearBtn">Tag leeren</button>
@@ -198,7 +227,7 @@
 <script src="hub-sync.js"></script>
 <script src="drive-config.js?v=1.0.12"></script>
 <script src="drive-auth.js?v=1.0.13"></script>
-<script src="arbeitszeit.js?v=1.0.13"></script>
-<script src="arbeitszeit-ui-v1.0.3.js?v=1.0.13"></script>
+<script src="arbeitszeit.js?v=1.0.13-liste1"></script>
+<script src="arbeitszeit-ui-v1.0.3.js?v=1.0.13-liste1"></script>
 </body>
 </html>

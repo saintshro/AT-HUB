@@ -17,7 +17,7 @@ test('Alle aktiven HUB-Seiten laden die gemeinsame mobile Navigation, ohne alte 
     if(src.includes('class="shell"')) assert.match(src,/class="sidebar"/,page);
   }
   assert.match(read('css/mobile-hub.css'),/@media screen and \(max-width:720px\)/);
-  assert.match(read('sw.js'),/athub-shell-v1-8-31-desktop-light/);
+  assert.match(read('sw.js'),/athub-shell-v1-8-32-worktime-list/);
   assert.match(read('sw.js'),/css\/mobile-hub\.css\?v=2/);
   assert.match(read('sw.js'),/js\/mobile-hub\.js\?v=1/);
 });
