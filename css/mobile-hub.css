@@ -1,0 +1,133 @@
+.md-pagebar{display:none}
+
+@media screen and (max-width:720px){
+  html:has(.hub-mobile-page){scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .hub-mobile-page{
+    --md-bg:#f4f5f8;
+    --md-ink:#202127;
+    --md-muted:#535b69;
+    --md-line:#dfe2e9;
+    --md-red:#a42033;
+    --md-edge:clamp(12px,4.2vw,24px);
+    --md-bottom:calc(79px + env(safe-area-inset-bottom,0px));
+    --bg:var(--md-bg);
+    --ink:var(--md-ink);
+    --text:var(--md-ink);
+    --muted:var(--md-muted);
+    --line:var(--md-line);
+    --brand-2:#a42033;
+    --surface:#fff;
+    --surface-2:#f8f8fb;
+    --panel:#fff;
+    --panel-soft:#f8f8fb;
+    --shadow:none;
+    background:var(--md-bg);
+    color:var(--md-ink);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  .hub-mobile-page .shell{display:block}
+  .hub-mobile-page :is(.shell>.sidebar,.md-pagebar){
+    display:block;position:static;height:auto;
+    padding:calc(18px + env(safe-area-inset-top,0px)) max(var(--md-edge),env(safe-area-inset-right,0px)) 18px max(var(--md-edge),env(safe-area-inset-left,0px));
+    border:0;background:#18191e;
+  }
+  .hub-mobile-page .sidebar :is(.brand,.motto,.nav-label,.nav){display:none}
+  .hub-mobile-page :is(.content,main){
+    min-width:0;width:100%;margin-inline:auto;
+    padding:20px max(var(--md-edge),env(safe-area-inset-right,0px)) calc(20px + var(--md-bottom)) max(var(--md-edge),env(safe-area-inset-left,0px));
+  }
+  .hub-mobile-page .md-nav{justify-content:normal;margin:0}
+  .hub-mobile-page .md-more[data-section-active] summary{color:var(--md-red)}
+  .hub-mobile-page .md-more[data-section-active] summary span{background:#fce9ed}
+  .hub-mobile-page .md-menu a[aria-current]{color:var(--md-red)}
+  .hub-mobile-page .md-menu a{min-width:0}
+  .hub-mobile-page .md-menu{max-height:calc(100dvh - var(--md-bottom) - 16px);overflow:auto}
+  .hub-mobile-page :is(.md-brand,.md-nav a,.md-nav summary,main a,main button,main input,main select,main textarea,main summary):focus-visible{
+    outline:2px solid #a42033;outline-offset:2px;
+  }
+  .hub-mobile-page .topbar{
+    display:grid;gap:14px;min-width:0;position:relative;isolation:isolate;overflow:hidden;
+    padding:20px max(16px,4vw);border-radius:22px;border:0;
+    background:linear-gradient(130deg,#18191e,#2c2d35);color:white;
+  }
+  .hub-mobile-page .topbar::after{
+    content:"";position:absolute;z-index:-1;inset:-25% -22px -25% auto;width:85px;transform:skewX(-25deg);
+    background:repeating-linear-gradient(90deg,transparent 0 13px,#bb334c 13px 17px);opacity:.28;pointer-events:none;
+  }
+  .hub-mobile-page .topbar .eyebrow{color:#ffb4be}
+  .hub-mobile-page .topbar .lead{color:#e6e8ed;font-size:.92rem}
+  .hub-mobile-page main h1{font-size:clamp(1.65rem,6.6vw,2.1rem);line-height:1.12;overflow-wrap:anywhere}
+  .hub-mobile-page main h2{font-size:clamp(1.16rem,5.3vw,1.45rem);line-height:1.25;overflow-wrap:anywhere}
+  .hub-mobile-page :is(.lead,.subtle,main a,main strong,main label){overflow-wrap:anywhere}
+  .hub-mobile-page :is(.hero,.panel,.module,.kpi,.data-item,.wt-panel,.wt-syncbar,.wt-toolbar,.wt-focusbar,
+    .bkf-hero,.bkf-status,.bkf-action-card,.hub-calendar-widget,.calendar-modal-card){
+    background:#fff;border-radius:17px;min-width:0;color:var(--md-ink);
+  }
+  .hub-mobile-page :is(.hero,.bkf-hero,.wt-panel,.wt-syncbar,.wt-toolbar,.wt-focusbar,.hub-calendar-widget){padding:15px}
+  .hub-mobile-page .module{min-height:110px;border-left-width:3px}
+  .hub-mobile-page .module strong{font-size:1.065rem}
+  .hub-mobile-page .module span{margin:.25rem 0 .45rem}
+  .hub-mobile-page .module em{font-size:.82rem}
+  .hub-mobile-page .module:hover{background:#fff8f9;border-color:#e6c6ce;transform:none}
+  .hub-mobile-page .eyebrow{color:var(--md-red)}
+  .hub-mobile-page :is(.badge,.pill){width:fit-content;max-width:100%;border-radius:999px;white-space:normal}
+  .hub-mobile-page .badge{color:#434b5b;background:#f1f3f7;border-color:#dfe3eb}
+  .hub-mobile-page .badge:is(.safe,.ok){color:#175335;background:#e1f3eb;border-color:#bfded0}
+  .hub-mobile-page .badge.lock{color:#862438;background:#fce9ed;border-color:#efc6ce}
+  .hub-mobile-page .badge.sync{color:#2c4774;background:#eaf0ff;border-color:#cddbf1}
+  .hub-mobile-page .badge.open{color:#6e470e;background:#fff0d9;border-color:#ead6b6}
+  .hub-mobile-page .status-stack{justify-content:flex-start}
+  .hub-mobile-page :is(.primary-btn,.wt-primary-btn,.secondary-btn,.danger-btn,main button:not(.toggle)){
+    min-height:44px;max-width:100%;border-radius:11px;white-space:normal;text-align:center;line-height:1.25;
+  }
+  .hub-mobile-page :is(.primary-btn,.wt-primary-btn){background:#a42033;color:#fff}
+  .hub-mobile-page .secondary-btn,.hub-mobile-page:not(.hub-mobile-finance,.hub-mobile-provision) main button:not(.primary-btn,.wt-primary-btn,.danger-btn,.wt-day){
+    background:#fff;color:var(--md-ink);border-color:#d4d8e1;
+  }
+  .hub-mobile-page .danger-btn{background:#fce9ed;color:#862438;border-color:#efc6ce}
+  .hub-mobile-page :is(.hero-actions,.actions,.wt-actions)>*{min-width:0;max-width:100%}
+  .hub-mobile-page main nav.hero-actions[aria-label^="Reiter"]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:7px}
+  .hub-mobile-page :is(.calendar-modal,main) :is(input:not([type="checkbox"],[type="radio"]),select,textarea){
+    color:var(--md-ink);background:#fff;border-color:#cfd4de;max-width:100%;min-width:0;min-height:44px;font-size:16px;
+  }
+  .hub-mobile-page :is(main,.calendar-modal) label{color:var(--md-ink)}
+  .hub-mobile-page :is(.calendar-modal,.wt-form,.wt-actions,.wt-month-nav,.wt-year-choice,.wt-syncbar,.wt-toolbar,.wt-focusbar,.personal-content) > *{min-width:0;max-width:100%}
+  .hub-mobile-page .wt-day{border:1px solid #dfe3eb;color:#202127;background:#fff}
+  .hub-mobile-page .wt-subsection,.hub-mobile-page .check-list div{background:#f4f5f8}
+  .hub-mobile-page .bkf-icon{background:#fce9ed;border-color:#efc6ce}
+  .hub-mobile-page :is(.personal-table-scroll,.table-wrap,.wt-table-wrap){max-width:100%}
+  .hub-mobile-page .personal-table-scroll :is(th,td){border-color:#dfe2e9;color:#333d4d}
+  .hub-mobile-page .hub-calendar-frame{max-width:100%}
+  .hub-mobile-page .hub-calendar-frame-wrap{max-width:100%}
+  .hub-mobile-finance{overflow-anchor:none}
+  .hub-mobile-finance>header:not(.md-pagebar){display:none}
+  .hub-mobile-finance .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hub-mobile-finance .cards article b{font-size:clamp(1.05rem,5.25vw,1.55rem);overflow-wrap:anywhere}
+  .hub-mobile-finance .heroCard{
+    color:#fff;background:linear-gradient(130deg,#18191e,#2c2d35);border-radius:22px;
+  }
+  .hub-mobile-finance .heroCard .eyebrow{color:#ffb4be}
+  .hub-mobile-finance .heroCard .muted{color:#e4e6ed}
+  .hub-mobile-finance .heroCard .red{color:#ffb4be}
+  .hub-mobile-finance .heroCard .good{color:#a7e9c7}
+  .hub-mobile-finance .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hub-mobile-finance .tab.active,.hub-mobile-finance .btn:not(.secondary){background:#a42033;border-color:#a42033}
+  .hub-mobile-finance :is(.panel,.card,.cards article){padding:14px}
+  .hub-mobile-finance :is(.tx,.due){flex-wrap:wrap}
+  .hub-mobile-finance .inputrow label{min-width:min(100%,165px)}
+  .hub-mobile-provision>header:not(.md-pagebar){
+    margin:20px var(--md-edge) 0;padding:17px;border-radius:21px;background:linear-gradient(130deg,#18191e,#2c2d35);
+  }
+  .hub-mobile-provision>header:not(.md-pagebar) h1{font-size:clamp(1.6rem,6.6vw,2rem)}
+  .hub-mobile-provision section{border-radius:17px}
+  .hub-mobile-provision button.primary{background:#a42033;color:#fff;border-color:#a42033}
+  .hub-mobile-template main{overflow-wrap:anywhere}
+  .hub-mobile-template main table{table-layout:fixed;width:100%;overflow-wrap:anywhere}
+  .hub-mobile-template main :is(td,th){min-width:0;padding:7px}
+  .hub-mobile-template main .actions{align-items:flex-start;display:grid;gap:4px}
+}
+
+@media print{
+  :is(.hub-mobile-page,.hub-dashboard) :is(.md-pagebar,.md-brand,.md-nav){display:none!important}
+  .hub-mobile-page main{padding-bottom:0}
+}
