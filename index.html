@@ -7,10 +7,12 @@
   <title>AT HUB · Dashboard</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="hub.css?v=1.8.6">
+  <link rel="stylesheet" href="css/mobile-dashboard.css?v=1">
 </head>
-<body>
+<body class="hub-dashboard">
 <div class="shell">
   <aside class="sidebar">
+    <a class="md-brand" href="./" aria-label="AT HUB Startseite"><span aria-hidden="true">AT</span>AT HUB</a>
     <a class="brand" href="index.html">AT HUB</a>
     <div class="motto">Übersicht schafft Klarheit.</div>
     <div class="nav-label">Navigation</div>
@@ -26,6 +28,52 @@
   </aside>
 
   <main class="content">
+    <div class="md-intro">
+      <section class="md-hero" aria-labelledby="md-title">
+        <p>Dein Arbeitsbereich</p>
+        <h1 id="md-title">Hallo, Alex</h1>
+        <span>Übersicht schafft Klarheit.</span>
+      </section>
+      <search class="md-search">
+        <form action="projekte-wissen.html#montagebibliothek" method="get" role="search" aria-label="HUB-Suche">
+          <button type="submit" aria-label="Suchen"><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1.6 4.4L21 21"/></svg></button>
+          <input type="search" name="q" placeholder="Im HUB suchen" aria-label="Im HUB suchen" autocomplete="off" maxlength="100" required>
+        </form>
+        <div class="md-search-results" hidden aria-live="polite"></div>
+      </search>
+
+      <section class="md-section" aria-labelledby="md-quick">
+        <h2 id="md-quick">Schnellzugriff</h2>
+        <div class="md-grid">
+          <a class="md-card" href="montageleiter.html">
+            <span class="md-icon md-rose"><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.8 6.2a5 5 0 0 0-6.2 6.2l-5.3 5.3a1.8 1.8 0 0 0 2.5 2.5l5.3-5.3a5 5 0 0 0 6.2-6.2l-2.8 2.8-2.5-.6-.6-2.5 3.4-2.2Z"/></svg></span><svg class="md-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 16 8-8M9 8h7v7"/></svg>
+            <strong>Montageleiter</strong><span>Unterweisungen &amp; Dokumente</span>
+          </a>
+          <a class="md-card" href="projekte-wissen.html#montagebibliothek">
+            <span class="md-icon md-blue"><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v13a3 3 0 0 0-3-3H4ZM20 5h-6a2 2 0 0 0-2 2v13a3 3 0 0 1 3-3h5Z"/></svg></span><svg class="md-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 16 8-8M9 8h7v7"/></svg>
+            <strong>Montagebibliothek</strong><span>Anleitungen nach Hersteller</span>
+          </a>
+          <a class="md-card" href="bkf.html">
+            <span class="md-icon md-sand"><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h13v12H2Zm13 5h4l3 4v3h-7ZM8 18a2 2 0 1 0-4 0 2 2 0 0 0 4 0Zm12 0a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z"/></svg></span><svg class="md-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 16 8-8M9 8h7v7"/></svg>
+            <strong>BKF-Manager</strong><span>Module &amp; Fristen</span>
+          </a>
+          <a class="md-card" href="arbeitszeit.html">
+            <span class="md-icon md-green"><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg></span><svg class="md-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 16 8-8M9 8h7v7"/></svg>
+            <strong>Arbeitszeit</strong><span>Zeiten erfassen</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="md-section" aria-labelledby="md-tasks">
+        <h2 id="md-tasks">Offene Aufgaben</h2>
+        <a class="md-task" href="#daily-focus">
+          <span class="md-icon"><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9Zm0 11 2 2 4-4"/></svg></span>
+          <span><strong>Tagesnotiz öffnen</strong><small>Offenes in diesem Browser festhalten</small></span>
+          <svg class="md-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+      </section>
+    </div>
+
     <div class="topbar">
       <div>
         <div class="eyebrow">AT HUB · ZENTRALE</div>
@@ -81,7 +129,7 @@
         </a>
       </div>
 
-      <div class="daily-note">
+      <div class="daily-note" id="daily-focus" tabindex="-1">
         <label for="dailyFocus">Tagesnotiz</label>
         <div class="daily-note-row">
           <input id="dailyFocus" type="text" maxlength="180" placeholder="Was darf heute nicht liegen bleiben?">
@@ -234,9 +282,24 @@
 
     <footer>AT HUB · Public Hub v1.8.6 · Übersicht schafft Klarheit.</footer>
   </main>
+  <nav class="md-nav" aria-label="Handy-Navigation">
+    <a href="./" aria-current="page"><span><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11 12 3l9 8v9h-6v-6H9v6H3Z"/></svg></span>Start</a>
+    <a href="translogistik.html"><span><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18v13H3Zm5 0V4h8v3M3 12h18m-11 0v3h4v-3"/></svg></span>Translogistik</a>
+    <a href="privat.html"><span><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg></span>Privat</a>
+    <details class="md-more">
+      <summary><span><svg  viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6h14M5 12h14M5 18h14"/></svg></span>Mehr</summary>
+      <div class="md-menu">
+        <a href="projekte-wissen.html">Projekte &amp; Wissen</a>
+        <a href="siggi.html">Siggi KI</a>
+        <a href="backup-sicherheit.html">Backup &amp; Sicherheit</a>
+        <a href="einstellungen-hub.html">Einstellungen</a>
+      </div>
+    </details>
+  </nav>
 </div>
 <script src="hub-sync.js?v=1.8.6"></script>
 <script src="montage-search.js?v=20261221-quooker" defer></script>
+<script src="js/mobile-dashboard.js?v=1" defer></script>
 </body>
 </html>
 
